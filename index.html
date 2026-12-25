@@ -28,13 +28,14 @@
 
 <div class="rail" aria-label="Exhibits">
   <a href="#top">··</a>
-  <a href="#ex-deploy">01</a>
-  <a href="#ex-outage">02</a>
-  <a href="#ex-books">03</a>
-  <a href="#ex-race">04</a>
-  <a href="#ex-globe">05</a>
-  <a href="#ex-agents">06</a>
-  <a href="#ex-rough">07</a>
+  <a href="#ex-exotic">01</a>
+  <a href="#ex-deploy">02</a>
+  <a href="#ex-outage">03</a>
+  <a href="#ex-books">04</a>
+  <a href="#ex-race">05</a>
+  <a href="#ex-globe">06</a>
+  <a href="#ex-agents">07</a>
+  <a href="#ex-rough">08</a>
 </div>
 
 <header id="top">
@@ -43,7 +44,7 @@
     <div class="hero-txt">
       <div class="eyebrow">Youssef Moumna · Quant · X2007, ENSAE · Paris</div>
       <h1>I build trading systems, <span>then I try to break them.</span></h1>
-      <p class="lede">Derivatives pricing and risk-model validation, fifteen years. Now an autonomous BTC/ETH book on the Deribit testnet, run with AI agents. Seven live exhibits below.</p>
+      <p class="lede">Derivatives pricing and risk-model validation, fifteen years. Now an autonomous BTC/ETH book on the Deribit testnet, run with AI agents. Eight live exhibits below.</p>
       <div class="cta-row"><a class="btn" href="#g0">Start the exhibits →</a><a class="btn ghost" href="#track">Track record</a></div>
       <div id="eye-facts">Real data · Bitcoin daily candles since 2017</div>
     </div>
@@ -53,11 +54,23 @@
 
 <main class="wrap">
 
-<div class="group" id="g0"><div class="shead"><span class="eyebrow">01 · Engineering</span><h2>Built to stay safe</h2></div></div>
+<div class="group" id="g0"><div class="shead"><span class="eyebrow">01 · Derivatives</span><h2>Priced on the desk</h2></div></div>
+<section class="ex" id="ex-exotic" data-mod="exotic" data-end="The book I priced and risk-managed at BNP Paribas Arbitrage: hybrids and exotics.">
+  <div class="ex-stage"><div class="ex-canvas"></div><div class="ex-hud"></div></div>
+  <div class="ex-panel">
+    <div class="ex-tag"><b>01</b> · Derivatives</div>
+    <h3>Pricing an exotic</h3>
+    <p class="hook">A call that dies if spot touches 130. Cheaper to buy, harder to hedge.</p>
+    <div class="guide"><div class="g-step"></div><p class="g-text"></p><button class="g-btn" type="button"></button></div>
+    <script type="application/json" class="steps">[{"t": "Vanilla call: price over spot and time to expiry.", "b": "Add a knock-out at 130"}, {"t": "Up-and-out call: worth zero at the barrier.", "b": "Show the delta"}, {"t": "Near the barrier, close to expiry, delta flips deeply negative.", "b": "Hedge it near the barrier"}]</script>
+    <div class="ex-foot">Closed form · zero rates · vol 25%</div>
+  </div>
+</section>
+<div class="group" id="g1"><div class="shead"><span class="eyebrow">02 · Engineering</span><h2>Built to stay safe</h2></div></div>
 <section class="ex" id="ex-deploy" data-mod="deploy" data-end="Orphaned positions with the guards: 0 in 100.">
   <div class="ex-stage"><div class="ex-canvas"></div><div class="ex-hud"></div></div>
   <div class="ex-panel">
-    <div class="ex-tag"><b>01</b> · Engineering</div>
+    <div class="ex-tag"><b>02</b> · Engineering</div>
     <h3>Deploys that never lose a position</h3>
     <p class="hook">Every new version reconciles with the exchange before it trades.</p>
     <div class="guide"><div class="g-step"></div><p class="g-text"></p><button class="g-btn" type="button"></button></div>
@@ -68,7 +81,7 @@
 <section class="ex" id="ex-outage" data-mod="outage" data-end="Testnet ~15 outages a month, mainnet 11 in 90 days. Every exit retried until flat.">
   <div class="ex-stage"><div class="ex-canvas"></div><div class="ex-hud"></div></div>
   <div class="ex-panel">
-    <div class="ex-tag"><b>02</b> · Engineering</div>
+    <div class="ex-tag"><b>03</b> · Engineering</div>
     <h3>Built for exchange outages</h3>
     <p class="hook">A stop is an order. When the exchange goes dark, the book still has to get out.</p>
     <div class="guide"><div class="g-step"></div><p class="g-text"></p><button class="g-btn" type="button"></button></div>
@@ -76,11 +89,11 @@
     <div class="ex-foot">Invented prices · real outage counts</div>
   </div>
 </section>
-<div class="group" id="g2"><div class="shead"><span class="eyebrow">02 · Markets</span><h2>Closer, faster, deeper</h2></div></div>
+<div class="group" id="g3"><div class="shead"><span class="eyebrow">03 · Markets</span><h2>Closer, faster, deeper</h2></div></div>
 <section class="ex" id="ex-books" data-mod="books" data-end="The merged book fills the same order with a fraction of the impact.">
   <div class="ex-stage"><div class="ex-canvas"></div><div class="ex-hud"></div></div>
   <div class="ex-panel">
-    <div class="ex-tag"><b>03</b> · Markets</div>
+    <div class="ex-tag"><b>04</b> · Markets</div>
     <h3>Fifteen order books, one view</h3>
     <p class="hook">Fifteen venues merged into one live book.</p>
     <div class="guide"><div class="g-step"></div><p class="g-text"></p><button class="g-btn" type="button"></button></div>
@@ -91,7 +104,7 @@
 <section class="ex" id="ex-race" data-mod="race" data-end="C: 1,100× my first collector, 76× tuned Python.">
   <div class="ex-stage"><div class="ex-canvas"></div><div class="ex-hud"></div></div>
   <div class="ex-panel">
-    <div class="ex-tag"><b>04</b> · Markets</div>
+    <div class="ex-tag"><b>05</b> · Markets</div>
     <h3>Python against C</h3>
     <p class="hook">Same feed, three collectors. Backlog = lag.</p>
     <div class="guide"><div class="g-step"></div><p class="g-text"></p><button class="g-btn" type="button"></button></div>
@@ -102,7 +115,7 @@
 <section class="ex" id="ex-globe" data-mod="globe" data-end="Tokyo wins. Same answer as my study.">
   <div class="ex-stage"><div class="ex-canvas"></div><div class="ex-hud"></div></div>
   <div class="ex-panel">
-    <div class="ex-tag"><b>05</b> · Markets</div>
+    <div class="ex-tag"><b>06</b> · Markets</div>
     <h3>Where to put the server</h3>
     <p class="hook">Minimise round trips to fifteen venues.</p>
     <div class="guide"><div class="g-step"></div><p class="g-text"></p><button class="g-btn" type="button"></button></div>
@@ -110,11 +123,11 @@
     <div class="ex-foot">Approximate regions · fibre-delay estimate</div>
   </div>
 </section>
-<div class="group" id="g5"><div class="shead"><span class="eyebrow">03 · Agents &amp; open research</span><h2>The desk and the method</h2></div></div>
+<div class="group" id="g6"><div class="shead"><span class="eyebrow">04 · Agents &amp; open research</span><h2>The desk and the method</h2></div></div>
 <section class="ex" id="ex-agents" data-mod="agents" data-end="374 commits since 3 Apr 2026 · 242 tests · 44 memory notes.">
   <div class="ex-stage"><div class="ex-canvas"></div><div class="ex-hud"></div></div>
   <div class="ex-panel">
-    <div class="ex-tag"><b>06</b> · Agents</div>
+    <div class="ex-tag"><b>07</b> · Agents</div>
     <h3>A desk that never sleeps</h3>
     <p class="hook">Ten AI agents, one shared memory.</p>
     <div class="guide"><div class="g-step"></div><p class="g-text"></p><button class="g-btn" type="button"></button></div>
@@ -125,7 +138,7 @@
 <section class="ex" id="ex-rough" data-mod="rough" data-end="H ≈ 0.12 to 0.13 on BTC. Code: github.com/YMX07/btc-rough-vol">
   <div class="ex-stage"><div class="ex-canvas"></div><div class="ex-hud"></div></div>
   <div class="ex-panel">
-    <div class="ex-tag"><b>07</b> · Open research</div>
+    <div class="ex-tag"><b>08</b> · Open research</div>
     <h3>Is Bitcoin's volatility rough?</h3>
     <p class="hook">Log-vol as fractional Brownian motion. Roughness = Hurst exponent H.</p>
     <div class="guide"><div class="g-step"></div><p class="g-text"></p><button class="g-btn" type="button"></button></div>
@@ -209,14 +222,16 @@
 </div></section>
 
 <section class="std" id="background"><div class="wrap">
-  <div class="shead"><span class="eyebrow">09 · Background</span><h2>Where the rigor comes from</h2></div>
-  <div class="cv">
-    <div class="row"><div class="r-role">Founder &amp; CEO, AI-native quant systems</div><div class="r-org">Sentinel Alpha · paused</div></div>
-    <div class="row"><div class="r-role">Exotic derivatives, pricing &amp; structuring</div><div class="r-org">BNP Paribas Arbitrage</div></div>
-    <div class="row"><div class="r-role">Hedge-fund risk management</div><div class="r-org">Boussard &amp; Gavaudan</div></div>
-    <div class="row"><div class="r-role">IFRS 9 credit modelling</div><div class="r-org">EY</div></div>
-    <div class="row"><div class="r-role">Proprietary crypto trading</div><div class="r-org">Independent</div></div>
-    <div class="row"><div class="r-role">École Polytechnique (X2007) · ENSAE</div><div class="r-org">Engineering &amp; statistics</div></div>
+  <div class="shead"><span class="eyebrow">09 · Career</span><h2>Fifteen years on the desk</h2></div>
+  <div class="tl">
+    <div class="tl-row"><div class="tl-y">2024 →</div><div class="tl-b"><div class="tl-r">Founder · Sentinel Alpha</div><div class="tl-d">Autonomous BTC/ETH book on Deribit, 24/7. Weekly UCITS flow analytics (Atlas Flows).</div></div></div>
+    <div class="tl-row"><div class="tl-y">2021</div><div class="tl-b"><div class="tl-r">Proprietary trading · crypto</div><div class="tl-d">Momentum book: $1,000 → $21,456 in 311 days, Sharpe 3.65. Top 2.5% volume on KuCoin.</div></div></div>
+    <div class="tl-row"><div class="tl-y">2017 → 2023</div><div class="tl-b"><div class="tl-r">Hybrid &amp; exotic derivatives · BNP Paribas Arbitrage</div><div class="tl-d">Pricing and risk management of hybrids and exotics. Front-office tools.</div></div></div>
+    <div class="tl-row"><div class="tl-y">2017 → 2023</div><div class="tl-b"><div class="tl-r">Market risk · energy</div><div class="tl-d">Volatility and price-spike metrics for energy purchasing.</div></div></div>
+    <div class="tl-row"><div class="tl-y">2015 → 2017</div><div class="tl-b"><div class="tl-r">Investment risk · Boussard &amp; Gavaudan</div><div class="tl-d">Multi-strategy hedge fund: multi-asset hedging, sizing, initial margin, Greeks, limits. Funds and managed accounts.</div></div></div>
+    <div class="tl-row"><div class="tl-y">2012 → 2013</div><div class="tl-b"><div class="tl-r">Quant · EY Financial Services Risk</div><div class="tl-d">PD / LGD models, stress testing, RWA, inflation pricer review.</div></div></div>
+    <div class="tl-row"><div class="tl-y">2011 → 2012</div><div class="tl-b"><div class="tl-r">Systematic trading · SG CIB Hong Kong</div><div class="tl-d">FX statistical arbitrage. Backtests of systematic strategies.</div></div></div>
+    <div class="tl-row"><div class="tl-y">2007 → 2011</div><div class="tl-b"><div class="tl-r">École Polytechnique (X2007) · ENSAE</div><div class="tl-d">Probability, time series, financial econometrics.</div></div></div>
   </div>
 </div></section>
 

@@ -186,3 +186,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;
 .ex-foot{margin-top:auto;font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
 .skrow .sk{font-family:var(--mono);font-size:13px;color:#c9c5bc}
 .g-text{min-height:2.2em}
+/* career timeline */
+.tl{border-top:1px solid var(--line)}
+.tl-row{display:grid;grid-template-columns:150px 1fr;gap:24px;padding:18px 0;border-bottom:1px solid var(--line)}
+.tl-y{font-family:var(--mono);font-size:12px;color:var(--amber);padding-top:3px}
+.tl-r{font-weight:600;font-size:16px}
+.tl-d{color:#c9c5bc;font-size:14.5px;margin-top:4px;max-width:72ch}
+@media(max-width:600px){.tl-row{grid-template-columns:1fr;gap:4px}}
