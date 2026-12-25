@@ -17,150 +17,155 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<style>
-  :root{
-    --bg:#FCFCFA; --fg:#111110; --mut:#6c6b64; --line:#e2e1da; --line2:#cfcec6;
-    --sans:'Inter',system-ui,sans-serif; --mono:'IBM Plex Mono',ui-monospace,monospace;
-  }
-  *{margin:0;padding:0;box-sizing:border-box}
-  html{scroll-behavior:smooth}
-  body{background:var(--bg);color:var(--fg);font-family:var(--sans);line-height:1.55;
-    -webkit-font-smoothing:antialiased;overflow-x:hidden}
-  .wrap{max-width:880px;margin:0 auto;padding:0 32px}
-  .eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--mut)}
-  a{color:inherit}
-
-  nav{position:sticky;top:0;z-index:10;background:rgba(252,252,250,.9);backdrop-filter:blur(8px);
-    border-bottom:1px solid var(--line)}
-  nav .wrap{display:flex;justify-content:space-between;align-items:center;height:60px}
-  .brand{font-family:var(--mono);font-size:13px;letter-spacing:.14em;text-transform:uppercase}
-  .brand b{font-weight:600}
-  .navcta{font-family:var(--mono);font-size:13px;color:var(--mut);text-decoration:none;border-bottom:1px solid transparent;transition:.2s}
-  .navcta:hover{color:var(--fg);border-color:var(--fg)}
-
-  header{padding:96px 0 72px;border-bottom:1px solid var(--line)}
-  h1{font-weight:600;font-size:clamp(34px,6vw,58px);line-height:1.05;letter-spacing:-.02em;margin:22px 0 0;max-width:18ch}
-  .lede{font-size:clamp(16px,2vw,18.5px);color:var(--mut);max-width:60ch;margin-top:24px;line-height:1.55}
-  .btn{display:inline-block;margin-top:34px;font-family:var(--mono);font-size:13.5px;color:var(--fg);
-    border:1px solid var(--fg);padding:12px 22px;text-decoration:none;transition:.18s}
-  .btn:hover{background:var(--fg);color:var(--bg)}
-  .btn.ghost{border-color:var(--line2);color:var(--mut);margin-left:10px}
-  .btn.ghost:hover{border-color:var(--fg);color:var(--bg)}
-  .badge{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;border:1px solid var(--line2);padding:3px 8px;border-radius:2px;color:var(--mut);margin-right:8px}
-  .badge.live{border-color:#1f7a4d;color:#1f7a4d}
-  .chart-d,.chart-m{margin-top:22px}
-  .chart-d{display:block} .chart-m{display:none}
-  @media(max-width:600px){.chart-d{display:none} .chart-m{display:block} .wrap{padding:0 20px} .item{padding:24px 18px}}
-  .chartleg{display:flex;flex-wrap:wrap;gap:22px;font-family:var(--mono);font-size:11.5px;color:var(--mut);margin-top:10px}
-  .chartleg .sw{display:inline-block;width:18px;border-top:2.2px solid var(--fg);vertical-align:middle;margin-right:8px}
-  .chartleg .sw.dash{border-top:1.5px dashed var(--mut)}
-  a.repo{text-decoration:none;display:block;transition:.18s}
-  a.repo:hover h3{text-decoration:underline}
-  a.repo .go{font-family:var(--mono);font-size:12.5px;color:var(--fg);margin-top:14px;display:inline-block}
-
-  section{padding:72px 0;border-bottom:1px solid var(--line)}
-  .shead{margin-bottom:40px}
-  .shead h2{font-weight:600;font-size:clamp(22px,3.4vw,30px);letter-spacing:-.01em;margin-top:10px}
-
-  .caps{display:grid;gap:1px;background:var(--line);border:1px solid var(--line)}
-  .cap{background:var(--bg);padding:30px 28px}
-  .cap .num{font-family:var(--mono);font-size:12px;color:var(--mut)}
-  .cap h3{font-weight:600;font-size:19px;margin:12px 0 10px;letter-spacing:-.01em}
-  .cap p{color:var(--mut);font-size:15px;line-height:1.55}
-  .cap p b{color:var(--fg);font-weight:600}
-  .callout{border:1px solid var(--fg);padding:34px 32px;margin-top:40px}
-  .callout .co-k{font-family:var(--mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--mut);margin-bottom:16px}
-  .callout p{font-size:clamp(18px,2.4vw,23px);font-weight:500;line-height:1.38;letter-spacing:-.01em;max-width:54ch}
-  .callout .tags{margin-top:22px}
-  @media(min-width:760px){.caps{grid-template-columns:repeat(3,1fr)}}
-
-  /* PROOF: plain technical rows */
-  .exp{border:1px solid var(--line)}
-  .item{padding:28px;border-top:1px solid var(--line)}
-  .item:first-child{border-top:none}
-  .item .top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:baseline}
-  .item .name{font-weight:600;font-size:17px}
-  .item .when{font-family:var(--mono);font-size:12.5px;color:var(--mut)}
-  .item .desc{color:var(--mut);font-size:15px;margin-top:8px;max-width:64ch}
-  .item .data{font-family:var(--mono);font-size:14px;margin-top:14px;display:flex;flex-wrap:wrap;gap:22px}
-  .item .data b{font-weight:500}
-  .item .data .neg{color:var(--mut)}
-  .item .note{font-family:var(--mono);font-size:11.5px;color:var(--mut);margin-top:14px;letter-spacing:.01em}
-  .todo{outline:1px dashed var(--line2);outline-offset:-1px}
-
-  .cv{display:grid}
-  .row{display:grid;grid-template-columns:1fr;gap:3px;padding:18px 0;border-top:1px solid var(--line)}
-  .row:first-child{border-top:none}
-  .row .r-role{font-size:15.5px;font-weight:500}
-  .row .r-org{font-family:var(--mono);font-size:13px;color:var(--mut)}
-  @media(min-width:640px){.row{grid-template-columns:1fr auto;align-items:baseline;gap:24px}
-    .row .r-org{text-align:right}}
-
-  .closer{padding:80px 0;border-bottom:1px solid var(--line)}
-  .closer p{font-weight:600;font-size:clamp(20px,3.2vw,28px);line-height:1.3;letter-spacing:-.01em;max-width:24ch}
-  .closer .punch{color:var(--mut);font-weight:400}
-
-  .skills{display:grid}
-  .skrow{display:grid;grid-template-columns:1fr;gap:12px;padding:22px 0;border-top:1px solid var(--line)}
-  .skrow:first-child{border-top:none}
-  .skrow .cat{font-family:var(--mono);font-size:12.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--mut);padding-top:5px}
-  .tags{display:flex;flex-wrap:wrap;gap:8px}
-  .tag{font-family:var(--mono);font-size:12.5px;border:1px solid var(--line2);padding:6px 11px;border-radius:2px;color:var(--fg);white-space:nowrap}
-  @media(min-width:680px){.skrow{grid-template-columns:190px 1fr;gap:28px;align-items:start}}
-
-  footer{padding:48px 0 64px}
-  footer .wrap{display:flex;flex-wrap:wrap;gap:18px;justify-content:space-between;align-items:center}
-  .fname{font-weight:600;font-size:16px}
-  .fname span{font-family:var(--mono);font-weight:400;font-size:13px;color:var(--mut)}
-  .flinks{display:flex;gap:22px;font-family:var(--mono);font-size:13px}
-  .flinks a{color:var(--mut);text-decoration:none;border-bottom:1px solid transparent;transition:.2s}
-  .flinks a:hover{color:var(--fg);border-color:var(--fg)}
-</style>
+<link rel="stylesheet" href="assets/site.css">
+<script type="importmap">{"imports":{"three":"./assets/vendor/three.module.min.js"}}</script>
 </head>
 <body>
 <nav><div class="wrap">
-  <div class="brand"><b>Youssef</b> Moumna</div>
-  <a class="navcta" href="#contact">Contact</a>
+  <a class="brand" href="#top"><b>Youssef</b> Moumna</a>
+  <div class="navlinks"><a href="#g0">Exhibits</a><a href="#track">Track record</a><a href="#research">Research</a><a class="cta" href="#contact">Contact</a></div>
 </div></nav>
 
-<header><div class="wrap">
-  <div class="eyebrow">Quant Finance · Paris</div>
-  <h1>Systematic alpha, engineered end to end.</h1>
-  <p class="lede">Fifteen years pricing derivatives and validating risk models. Now building autonomous quant systems that research, trade, and manage their own risk, from signal to live execution.</p>
-  <a class="btn" href="#contact">Get in touch →</a><a class="btn ghost" href="https://github.com/YMX07" target="_blank" rel="noopener">Code on GitHub →</a>
-</div></header>
+<div class="rail" aria-label="Exhibits">
+  <a href="#top">··</a>
+  <a href="#ex-deploy">01</a>
+  <a href="#ex-outage">02</a>
+  <a href="#ex-books">03</a>
+  <a href="#ex-race">04</a>
+  <a href="#ex-globe">05</a>
+  <a href="#ex-agents">06</a>
+  <a href="#ex-rough">07</a>
+</div>
 
-<section id="work"><div class="wrap">
-  <div class="shead"><span class="eyebrow">01 · What I do</span></div>
+<header id="top">
+  <div id="eye" aria-label="Every ray is one day of Bitcoin since August 2017; its length is that day's high-low range."><div id="eye-tip" hidden></div></div>
+  <div class="wrap" style="width:100%">
+    <div class="hero-txt">
+      <div class="eyebrow">Youssef Moumna · Quant · X2007, ENSAE · Paris</div>
+      <h1>I build trading systems, <span>then I try to break them.</span></h1>
+      <p class="lede">Derivatives pricing and risk-model validation, fifteen years. Now an autonomous BTC/ETH book on the Deribit testnet, run with AI agents. Seven live exhibits below.</p>
+      <div class="cta-row"><a class="btn" href="#g0">Start the exhibits →</a><a class="btn ghost" href="#track">Track record</a></div>
+      <div id="eye-facts">Real data · Bitcoin daily candles since 2017</div>
+    </div>
+  </div>
+  <div class="hero-foot"><span>Hover the eye: every ray is one day of Bitcoin.</span><span>No cookies, no analytics.</span></div>
+</header>
+
+<main class="wrap">
+
+<div class="group" id="g0"><div class="shead"><span class="eyebrow">01 · Engineering</span><h2>Built to stay safe</h2></div></div>
+<section class="ex" id="ex-deploy" data-mod="deploy" data-end="Orphaned positions with the guards: 0 in 100.">
+  <div class="ex-stage"><div class="ex-canvas"></div><div class="ex-hud"></div></div>
+  <div class="ex-panel">
+    <div class="ex-tag"><b>01</b> · Engineering</div>
+    <h3>Deploys that never lose a position</h3>
+    <p class="hook">Every new version reconciles with the exchange before it trades.</p>
+    <div class="guide"><div class="g-step"></div><p class="g-text"></p><button class="g-btn" type="button"></button></div>
+    <script type="application/json" class="steps">[{"t": "Exchange vs bot. An order fills in the middle of a restart.", "b": "Deploy without guards"}, {"t": "Without guards, the bot loses track of the position.", "b": "Deploy with my guards"}, {"t": "Drain, reconcile, adopt: the position keeps its stop.", "b": "Deploy 100 times"}]</script>
+    <div class="ex-foot">Simulation</div>
+  </div>
+</section>
+<section class="ex" id="ex-outage" data-mod="outage" data-end="Testnet ~15 outages a month, mainnet 11 in 90 days. Every exit retried until flat.">
+  <div class="ex-stage"><div class="ex-canvas"></div><div class="ex-hud"></div></div>
+  <div class="ex-panel">
+    <div class="ex-tag"><b>02</b> · Engineering</div>
+    <h3>Built for exchange outages</h3>
+    <p class="hook">A stop is an order. When the exchange goes dark, the book still has to get out.</p>
+    <div class="guide"><div class="g-step"></div><p class="g-text"></p><button class="g-btn" type="button"></button></div>
+    <script type="application/json" class="steps">[{"t": "Long, stop below. Bottom bar: exchange online.", "b": "Black out the exchange"}, {"t": "Stop crossed in the dark. A bot that gives up is still holding.", "b": "Retry until flat"}, {"t": "My bot: exit retried every few seconds, filled on reconnect. Entries paused.", "b": "Count the outages"}]</script>
+    <div class="ex-foot">Invented prices · real outage counts</div>
+  </div>
+</section>
+<div class="group" id="g2"><div class="shead"><span class="eyebrow">02 · Markets</span><h2>Closer, faster, deeper</h2></div></div>
+<section class="ex" id="ex-books" data-mod="books" data-end="The merged book fills the same order with a fraction of the impact.">
+  <div class="ex-stage"><div class="ex-canvas"></div><div class="ex-hud"></div></div>
+  <div class="ex-panel">
+    <div class="ex-tag"><b>03</b> · Markets</div>
+    <h3>Fifteen order books, one view</h3>
+    <p class="hook">Fifteen venues merged into one live book.</p>
+    <div class="guide"><div class="g-step"></div><p class="g-text"></p><button class="g-btn" type="button"></button></div>
+    <script type="application/json" class="steps">[{"t": "One ribbon per venue. Bids cyan, asks amber.", "b": "Merge"}, {"t": "One book, deeper than any single venue.", "b": "Best price across venues"}, {"t": "The best bid and the best ask sit on different venues.", "b": "Fill a large order"}]</script>
+    <div class="ex-foot">Invented depth</div>
+  </div>
+</section>
+<section class="ex" id="ex-race" data-mod="race" data-end="C: 1,100× my first collector, 76× tuned Python.">
+  <div class="ex-stage"><div class="ex-canvas"></div><div class="ex-hud"></div></div>
+  <div class="ex-panel">
+    <div class="ex-tag"><b>04</b> · Markets</div>
+    <h3>Python against C</h3>
+    <p class="hook">Same feed, three collectors. Backlog = lag.</p>
+    <div class="guide"><div class="g-step"></div><p class="g-text"></p><button class="g-btn" type="button"></button></div>
+    <script type="application/json" class="steps">[{"t": "Calm market: all three keep up.", "b": "Open the firehose"}, {"t": "The first collector falls behind.", "b": "Liquidation burst"}, {"t": "Tuned Python lags. C stays live.", "b": "Speed ratios"}]</script>
+    <div class="ex-foot">Modelled feed · measured ratios</div>
+  </div>
+</section>
+<section class="ex" id="ex-globe" data-mod="globe" data-end="Tokyo wins. Same answer as my study.">
+  <div class="ex-stage"><div class="ex-canvas"></div><div class="ex-hud"></div></div>
+  <div class="ex-panel">
+    <div class="ex-tag"><b>05</b> · Markets</div>
+    <h3>Where to put the server</h3>
+    <p class="hook">Minimise round trips to fifteen venues.</p>
+    <div class="guide"><div class="g-step"></div><p class="g-text"></p><button class="g-btn" type="button"></button></div>
+    <script type="application/json" class="steps">[{"t": "Fifteen venues by hosting region.", "b": "London"}, {"t": "Two venues close, the rest far.", "b": "Singapore"}, {"t": "Better. Most venues sit further north-east.", "b": "Tokyo"}]</script>
+    <div class="ex-foot">Approximate regions · fibre-delay estimate</div>
+  </div>
+</section>
+<div class="group" id="g5"><div class="shead"><span class="eyebrow">03 · Agents &amp; open research</span><h2>The desk and the method</h2></div></div>
+<section class="ex" id="ex-agents" data-mod="agents" data-end="374 commits since 3 Apr 2026 · 242 tests · 44 memory notes.">
+  <div class="ex-stage"><div class="ex-canvas"></div><div class="ex-hud"></div></div>
+  <div class="ex-panel">
+    <div class="ex-tag"><b>06</b> · Agents</div>
+    <h3>A desk that never sleeps</h3>
+    <p class="hook">Ten AI agents, one shared memory.</p>
+    <div class="guide"><div class="g-step"></div><p class="g-text"></p><button class="g-btn" type="button"></button></div>
+    <script type="application/json" class="steps">[{"t": "Each agent reads the memory before it works.", "b": "Hand over a task"}, {"t": "The deploy waited for a flat venue.", "b": "Write a rule"}, {"t": "One rule written once, read by every agent.", "b": "Real counts"}]</script>
+    <div class="ex-foot">Illustration · real counts</div>
+  </div>
+</section>
+<section class="ex" id="ex-rough" data-mod="rough" data-end="H ≈ 0.12 to 0.13 on BTC. Code: github.com/YMX07/btc-rough-vol">
+  <div class="ex-stage"><div class="ex-canvas"></div><div class="ex-hud"></div></div>
+  <div class="ex-panel">
+    <div class="ex-tag"><b>07</b> · Open research</div>
+    <h3>Is Bitcoin's volatility rough?</h3>
+    <p class="hook">Log-vol as fractional Brownian motion. Roughness = Hurst exponent H.</p>
+    <div class="guide"><div class="g-step"></div><p class="g-text"></p><button class="g-btn" type="button"></button></div>
+    <script type="application/json" class="steps">[{"t": "H = 0.5: Brownian motion.", "b": "Set H = 0.12"}, {"t": "Bitcoin: three estimators agree on H ≈ 0.12 to 0.13.", "b": "Zoom 8×"}, {"t": "Rescaled, just as rough: self-similar.", "b": "Compare H = 0.8"}]</script>
+    <div class="ex-foot">Simulated path · Davies-Harte</div>
+  </div>
+</section>
+</main>
+
+<section class="std" id="work"><div class="wrap">
+  <div class="shead"><span class="eyebrow">05 · What I do</span><h2>Fifteen years of breaking models</h2></div>
   <div class="caps">
     <div class="cap"><div class="num">/ 01</div><h3>Systematic Strategy R&amp;D</h3>
-      <p>Design, backtest, walk-forward, deploy. From a raw signal to live execution on Deribit, OKX and Binance. No black box I can't explain.</p></div>
+      <p>Signal to live execution: backtest, walk-forward, deploy.</p></div>
     <div class="cap"><div class="num">/ 02</div><h3>Options &amp; Vol Analytics</h3>
-      <p>Pricing, Greeks and volatility surfaces, from exotic derivatives desks to real-time crypto options markets.</p></div>
+      <p>Pricing, Greeks, vol surfaces. Exotics to crypto options.</p></div>
     <div class="cap"><div class="num">/ 03</div><h3>Risk &amp; Model Validation</h3>
-      <p>Fifteen years breaking models before the market did: exotic derivatives, hedge-fund risk, IFRS 9. If it has a flaw, I find it first.</p></div>
+      <p>Exotics, hedge-fund risk, IFRS 9. Breaking models before the market does.</p></div>
   </div>
   <div class="callout">
     <div class="co-k">Operating model</div>
-    <p>Claude expert. I run agentic AI as a trading desk: autonomous agents research, backtest, monitor markets and handle ops around the clock, while I keep the judgment and the risk. One person, desk-scale output.</p>
+    <p>Agentic AI run as a trading desk: agents research, test, monitor and operate around the clock; I keep the judgment and the risk.</p>
     <div class="tags">
       <span class="tag">Claude · agentic</span><span class="tag">Multi-agent orchestration</span><span class="tag">LLM trading agents</span><span class="tag">Autonomous research &amp; ops</span>
     </div>
   </div>
 </div></section>
 
-<section id="track"><div class="wrap">
-  <div class="shead"><span class="eyebrow">02 · Projects</span></div>
+<section class="std" id="track"><div class="wrap">
+  <div class="shead"><span class="eyebrow">06 · Track record</span><h2>What it has done</h2></div>
   <div class="exp">
     <div class="item">
       <div class="top"><span class="name">Proprietary momentum, crypto</span><span class="when"><span class="badge live">Live · closed</span>2021</span></div>
-      <div class="desc">Discretionary-systematic momentum book, traded live on KuCoin through a full bull-to-bear cycle.</div>
+      <div class="desc">Momentum book, live on KuCoin, bull to bear.</div>
       <div class="data"><span>$1,000 → <b>$21,456</b> (311 days)</span><span>Sharpe <b>3.65</b></span><span class="neg">max DD <b>−20.6%</b> vs −50% BTC</span></div>
       <div class="note">Live, realized · top 2.5% volume on KuCoin (+$1.04M)</div>
     </div>
     <div class="item">
       <div class="top"><span class="name">Eagle Eye Crypto, autonomous BTC &amp; ETH book</span><span class="when"><span class="badge">Paper · testnet</span>since Sep 2026</span></div>
-      <div class="desc">A fully autonomous systematic book on BTC and ETH perpetuals, driven by proprietary signals and executed around the clock on the Deribit testnet.</div>
+      <div class="desc">Autonomous BTC/ETH perpetuals book, 24/7 on the Deribit testnet.</div>
       <div class="data"><span>return on engaged capital&nbsp; <b>+3.5%</b></span><span class="neg">buy-and-hold 50/50 BTC/ETH&nbsp; <b>−37.1%</b></span><span class="neg">since&nbsp; <b>6 Sep 2026</b></span></div>
       <!-- eagle-chart:start -->
       <svg viewBox="0 0 760 270" width="100%" role="img" aria-label="Eagle Eye return on engaged capital versus a 50/50 BTC/ETH buy and hold since 6 Sep 2026" class="chart-d"><line x1="46" x2="686" y1="240.0" y2="240.0" stroke="#e2e1da" stroke-width="1"/><text x="38" y="243.5" text-anchor="end" style="font-family:var(--mono);font-size:11px;fill:#6c6b64">−50%</text><line x1="46" x2="686" y1="207.7" y2="207.7" stroke="#e2e1da" stroke-width="1"/><text x="38" y="211.2" text-anchor="end" style="font-family:var(--mono);font-size:11px;fill:#6c6b64">−40%</text><line x1="46" x2="686" y1="175.4" y2="175.4" stroke="#e2e1da" stroke-width="1"/><text x="38" y="178.9" text-anchor="end" style="font-family:var(--mono);font-size:11px;fill:#6c6b64">−30%</text><line x1="46" x2="686" y1="143.1" y2="143.1" stroke="#e2e1da" stroke-width="1"/><text x="38" y="146.6" text-anchor="end" style="font-family:var(--mono);font-size:11px;fill:#6c6b64">−20%</text><line x1="46" x2="686" y1="110.9" y2="110.9" stroke="#e2e1da" stroke-width="1"/><text x="38" y="114.4" text-anchor="end" style="font-family:var(--mono);font-size:11px;fill:#6c6b64">−10%</text><line x1="46" x2="686" y1="78.6" y2="78.6" stroke="#cfcec6" stroke-width="1"/><text x="38" y="82.1" text-anchor="end" style="font-family:var(--mono);font-size:11px;fill:#6c6b64">0%</text><line x1="46" x2="686" y1="46.3" y2="46.3" stroke="#e2e1da" stroke-width="1"/><text x="38" y="49.8" text-anchor="end" style="font-family:var(--mono);font-size:11px;fill:#6c6b64">+10%</text><line x1="46" x2="686" y1="14.0" y2="14.0" stroke="#e2e1da" stroke-width="1"/><text x="38" y="17.5" text-anchor="end" style="font-family:var(--mono);font-size:11px;fill:#6c6b64">+20%</text><text x="197.3" y="262" text-anchor="middle" style="font-family:var(--mono);font-size:11px;fill:#6c6b64">Oct</text><line x1="197.3" x2="197.3" y1="240" y2="244" stroke="#cfcec6"/><text x="377.6" y="262" text-anchor="middle" style="font-family:var(--mono);font-size:11px;fill:#6c6b64">Nov</text><line x1="377.6" x2="377.6" y1="240" y2="244" stroke="#cfcec6"/><text x="552.2" y="262" text-anchor="middle" style="font-family:var(--mono);font-size:11px;fill:#6c6b64">Dec</text><line x1="552.2" x2="552.2" y1="240" y2="244" stroke="#cfcec6"/><path d="M46.0,78.6 L51.8,80.0 L57.6,82.5 L63.5,78.8 L69.3,83.7 L75.1,85.8 L80.9,82.0 L86.7,82.7 L92.5,80.9 L98.4,86.0 L104.2,93.5 L110.0,89.0 L115.8,83.3 L121.6,67.6 L127.5,72.4 L133.3,64.0 L139.1,52.6 L144.9,49.9 L150.7,56.5 L156.5,59.0 L162.4,57.5 L168.2,54.3 L174.0,63.0 L179.8,56.4 L185.6,60.3 L191.5,59.8 L197.3,50.3 L203.1,57.2 L208.9,54.5 L214.7,50.8 L220.5,53.4 L226.4,62.3 L232.2,67.8 L238.0,72.6 L243.8,72.9 L249.6,72.2 L255.5,66.1 L261.3,68.6 L267.1,70.4 L272.9,83.0 L278.7,76.6 L284.5,79.2 L290.4,80.9 L296.2,77.3 L302.0,82.3 L307.8,74.7 L313.6,78.4 L319.5,81.6 L325.3,85.0 L331.1,86.9 L336.9,90.1 L342.7,90.9 L348.5,85.2 L354.4,91.0 L360.2,99.2 L366.0,100.4 L371.8,97.4 L377.6,96.1 L383.5,100.6 L389.3,94.8 L395.1,82.9 L400.9,104.9 L406.7,102.7 L412.5,103.3 L418.4,117.1 L424.2,113.6 L430.0,118.1 L435.8,120.2 L441.6,138.0 L447.5,143.1 L453.3,156.9 L459.1,152.5 L464.9,152.3 L470.7,153.0 L476.5,156.1 L482.4,163.4 L488.2,179.1 L494.0,174.5 L499.8,166.1 L505.6,169.8 L511.5,176.9 L517.3,170.1 L523.1,165.0 L528.9,173.5 L534.7,175.0 L540.5,173.4 L546.4,168.7 L552.2,171.5 L558.0,186.2 L563.8,199.6 L569.6,220.1 L575.5,222.1 L581.3,208.5 L587.1,212.1 L592.9,211.0 L598.7,207.8 L604.5,215.4 L610.4,211.2 L616.2,206.6 L622.0,209.8 L627.8,224.2 L633.6,221.3 L639.5,219.2 L645.3,218.5 L651.1,204.1 L656.9,207.1 L662.7,210.0 L668.5,216.8 L674.4,206.9 L680.2,204.4 L686.0,198.5" fill="none" stroke="#6c6b64" stroke-width="1.5" stroke-dasharray="4 3" stroke-linejoin="round"/><path d="M51.8,78.6 L57.6,74.8 L63.5,75.9 L69.3,75.3 L75.1,77.4 L80.9,69.6 L86.7,71.2 L92.5,68.0 L98.4,72.8 L104.2,72.9 L110.0,70.4 L115.8,73.2 L121.6,71.4 L127.5,70.9 L133.3,72.2 L139.1,69.8 L144.9,71.0 L150.7,75.7 L156.5,75.0 L162.4,76.1 L168.2,76.6 L174.0,77.5 L179.8,80.0 L185.6,72.7 L191.5,69.2 L214.7,69.0 L226.4,68.8 L232.2,62.5 L238.0,67.8 L243.8,69.3 L249.6,70.3 L255.5,68.3 L261.3,69.5 L267.1,65.9 L272.9,70.9 L278.7,73.4 L284.5,72.1 L290.4,73.7 L296.2,76.8 L302.0,69.1 L307.8,65.0 L313.6,66.0 L319.5,69.3 L325.3,68.8 L331.1,65.6 L342.7,62.4 L348.5,61.5 L354.4,62.7 L360.2,58.1 L366.0,62.7 L371.8,63.3 L377.6,64.4 L383.5,59.1 L395.1,58.1 L400.9,60.2 L406.7,60.2 L412.5,61.1 L418.4,63.2 L424.2,61.9 L430.0,62.9 L435.8,64.7 L441.6,57.9 L447.5,54.7 L453.3,50.6 L459.1,52.9 L464.9,52.6 L470.7,50.3 L476.5,44.8 L482.4,40.3 L488.2,36.5 L499.8,41.7 L505.6,41.5 L511.5,41.1 L517.3,46.0 L523.1,46.1 L528.9,50.7 L534.7,50.4 L540.5,50.1 L546.4,51.8 L552.2,56.8 L558.0,58.6 L563.8,50.6 L569.6,52.2 L575.5,49.5 L581.3,54.5 L587.1,48.7 L592.9,49.0 L598.7,52.5 L604.5,56.8 L610.4,52.8 L616.2,56.2 L622.0,55.3 L627.8,53.7 L633.6,55.0 L639.5,57.3 L645.3,64.8 L651.1,66.7 L656.9,64.3 L662.7,63.9 L668.5,61.7 L674.4,60.3 L680.2,62.0 L686.0,67.0" fill="none" stroke="#111110" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="686.0" cy="67.0" r="3" fill="#111110"/><text x="695.0" y="71.0" style="font-family:var(--mono);font-size:12.5px;font-weight:500;fill:#111110">+3.5%</text><text x="695.0" y="202.5" style="font-family:var(--mono);font-size:12.5px;fill:#6c6b64">−37.1%</text></svg>
@@ -171,52 +176,40 @@
     </div>
     <div class="item">
       <div class="top"><span class="name">Sentinel Alpha, AI committee</span><span class="when"><span class="badge">Paused</span></span></div>
-      <div class="desc">A committee of LLM agents that deliberates each allocation, cross-checking signals and dissenting before the book is sized. Backtested across every BTC cycle since 2011, bull and bear.</div>
+      <div class="desc">A committee of LLM agents that argues each allocation before the book is sized.</div>
       <div class="data"><span>config&nbsp; <b>10 agents</b></span><span class="neg">rebalance&nbsp; <b>biweekly</b></span><span class="neg">friction&nbsp; <b>0.30%</b></span></div>
       <div class="note">Backtester complete · paused since Mar 2026 to focus on Eagle Eye</div>
     </div>
   </div>
 </div></section>
 
-<section id="research"><div class="wrap">
-  <div class="shead"><span class="eyebrow">03 · Open research</span><h2>Read the code</h2></div>
-  <p class="lede" style="margin-top:0;margin-bottom:40px">The trading signals stay private. The method doesn't: replications and studies, open source, with the misses reported next to the hits.</p>
+<section class="std" id="research"><div class="wrap">
+  <div class="shead"><span class="eyebrow">07 · Open research</span><h2>Read the code</h2></div>
+  <p class="lede">Signals stay private. Method is open source.</p>
   <div class="caps">
     <a class="cap repo" href="https://github.com/YMX07/btc-rough-vol" target="_blank" rel="noopener"><div class="num">/ Volatility</div><h3>Is Bitcoin's volatility rough?</h3>
-      <p>Gatheral-Jaisson-Rosenbaum applied to BTC. Hurst exponent <b>H ≈ 0.12–0.13</b>, stable across three estimators and bootstrap confidence intervals.</p><span class="go">btc-rough-vol →</span></a>
+      <p>Gatheral-Jaisson-Rosenbaum on BTC: <b>H ≈ 0.12 to 0.13</b>, three estimators.</p><span class="go">btc-rough-vol →</span></a>
     <a class="cap repo" href="https://github.com/YMX07/physical-climate-credit-risk" target="_blank" rel="noopener"><div class="num">/ Credit risk</div><h3>Climate risk in the IRB model</h3>
-      <p>Independent replication of BIS Working Paper 1274. Reproduces every number, and shows the paper's closed-form capital formula <b>understates</b> its own model.</p><span class="go">physical-climate-credit-risk →</span></a>
+      <p>Replication of BIS WP 1274. Its closed-form capital <b>understates</b> its own model.</p><span class="go">physical-climate-credit-risk →</span></a>
     <a class="cap repo" href="https://github.com/YMX07/crypto-cointegration-scanner" target="_blank" rel="noopener"><div class="num">/ Stat arb</div><h3>Crypto cointegration scanner</h3>
-      <p>Engle-Granger tests, Ornstein-Uhlenbeck half-life and stability filters to separate tradable pairs from spurious correlation.</p><span class="go">crypto-cointegration-scanner →</span></a>
+      <p>Engle-Granger, OU half-life, stability filters.</p><span class="go">crypto-cointegration-scanner →</span></a>
   </div>
 </div></section>
 
-<section id="skills"><div class="wrap">
-  <div class="shead"><span class="eyebrow">04 · Skills</span><h2>The toolkit</h2></div>
+<section class="std" id="skills"><div class="wrap">
+  <div class="shead"><span class="eyebrow">08 · Skills</span><h2>The toolkit</h2></div>
   <div class="skills">
-    <div class="skrow"><div class="cat">Market Risk</div><div class="tags">
-      <span class="tag">Greeks</span><span class="tag">VaR</span><span class="tag">Stress testing</span><span class="tag">Initial &amp; variation margin</span><span class="tag">Counterparty risk</span><span class="tag">Liquidity risk</span><span class="tag">Regulatory limits</span>
-    </div></div>
-    <div class="skrow"><div class="cat">Funds &amp; Mandates</div><div class="tags">
-      <span class="tag">Multi-asset funds</span><span class="tag">UCITS</span><span class="tag">Managed accounts</span><span class="tag">Performance attribution</span><span class="tag">Institutional reporting</span><span class="tag">Investment guidelines</span>
-    </div></div>
-    <div class="skrow"><div class="cat">Instruments</div><div class="tags">
-      <span class="tag">Hybrid &amp; exotic derivatives</span><span class="tag">Options</span><span class="tag">Futures</span><span class="tag">Swaps</span><span class="tag">Bonds</span><span class="tag">Equities</span><span class="tag">Crypto-assets</span>
-    </div></div>
-    <div class="skrow"><div class="cat">Credit Risk</div><div class="tags">
-      <span class="tag">IFRS 9</span><span class="tag">PD / LGD</span><span class="tag">RWA</span><span class="tag">Basel II–III</span><span class="tag">Stress testing</span><span class="tag">Synthetic data</span><span class="tag">Capital planning</span>
-    </div></div>
-    <div class="skrow"><div class="cat">AI &amp; Quant</div><div class="tags">
-      <span class="tag">Claude · agentic</span><span class="tag">Multi-agent systems</span><span class="tag">LLMs</span><span class="tag">ML / DL / RL</span><span class="tag">Monte Carlo</span><span class="tag">Algorithmic trading</span><span class="tag">Backtesting</span><span class="tag">Time series</span><span class="tag">Statistical arbitrage</span><span class="tag">Rough volatility</span>
-    </div></div>
-    <div class="skrow"><div class="cat">Engineering</div><div class="tags">
-      <span class="tag">Python</span><span class="tag">FastAPI</span><span class="tag">React</span><span class="tag">PostgreSQL</span><span class="tag">Redis</span><span class="tag">Docker</span><span class="tag">CCXT</span><span class="tag">VBA / Excel</span>
-    </div></div>
+    <div class="skrow"><div class="cat">Risk</div><div class="sk">VaR · Greeks · stress testing · margin · counterparty · liquidity</div></div>
+    <div class="skrow"><div class="cat">Instruments</div><div class="sk">Exotics · options · futures · swaps · bonds · crypto</div></div>
+    <div class="skrow"><div class="cat">Credit</div><div class="sk">IFRS 9 · PD / LGD · RWA · Basel II and III</div></div>
+    <div class="skrow"><div class="cat">Funds</div><div class="sk">UCITS · managed accounts · attribution</div></div>
+    <div class="skrow"><div class="cat">Quant &amp; AI</div><div class="sk">Monte Carlo · time series · stat arb · rough vol · multi-agent LLMs</div></div>
+    <div class="skrow"><div class="cat">Stack</div><div class="sk">Python · FastAPI · React · PostgreSQL · Redis · Docker</div></div>
   </div>
 </div></section>
 
-<section id="background"><div class="wrap">
-  <div class="shead"><span class="eyebrow">05 · Background</span><h2>Where the rigor comes from</h2></div>
+<section class="std" id="background"><div class="wrap">
+  <div class="shead"><span class="eyebrow">09 · Background</span><h2>Where the rigor comes from</h2></div>
   <div class="cv">
     <div class="row"><div class="r-role">Founder &amp; CEO, AI-native quant systems</div><div class="r-org">Sentinel Alpha · paused</div></div>
     <div class="row"><div class="r-role">Exotic derivatives, pricing &amp; structuring</div><div class="r-org">BNP Paribas Arbitrage</div></div>
@@ -227,16 +220,16 @@
   </div>
 </div></section>
 
-<section id="coaching"><div class="wrap">
-  <div class="shead"><span class="eyebrow">06 · Beyond the desk</span><h2>I train minds and fighters.</h2></div>
-  <p class="lede" style="margin-top:0;margin-bottom:40px">Same method on both sides: measure, pressure-test, adapt. Whether the risk sits in a portfolio or in a ring.</p>
+<section class="std" id="coaching"><div class="wrap">
+  <div class="shead"><span class="eyebrow">10 · Beyond the desk</span><h2>I train minds and fighters.</h2></div>
+  
   <div class="caps">
     <div class="cap"><div class="num">/ Coaching</div><h3>Hanuman Dynamics</h3>
-      <p>Performance coaching across mathematics, trading, martial arts and mindset, built on lived experience, not theory.</p></div>
+      <p>Performance coaching: maths, trading, martial arts.</p></div>
     <div class="cap"><div class="num">/ Ring</div><h3>Nak Muay &amp; corner</h3>
-      <p>State-certified Muay Thai instructor (BMF1), 8+ years. Cornered my fighter to <b>gold at the WMF European Championships</b>.</p></div>
+      <p>Muay Thai instructor (BMF1). Cornered a fighter to <b>WMF European gold</b>.</p></div>
     <div class="cap"><div class="num">/ Teaching</div><h3>Lecturer &amp; mentor</h3>
-      <p>Probability &amp; simulation lecturer at ESILV. Mentor to quants and founders on backtesting, risk and live execution.</p></div>
+      <p>Probability &amp; simulation lecturer, ESILV.</p></div>
   </div>
 </div></section>
 
@@ -251,6 +244,8 @@
     <a href="https://www.linkedin.com/in/youssef-j-moumna-x2007/" target="_blank" rel="noopener" id="li">LinkedIn</a>
     <a href="https://github.com/YMX07" target="_blank" rel="noopener">GitHub</a>
   </div>
+  <div class="fnote">No cookies, no analytics. Every exhibit runs in your browser. Hero data: Binance BTCUSDT daily candles, public API.</div>
 </div></footer>
+<script type="module" src="assets/js/main.js"></script>
 </body>
 </html>
