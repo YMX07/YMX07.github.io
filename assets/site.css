@@ -135,19 +135,16 @@ section.std .lede{color:var(--mut);max-width:62ch;margin-top:-14px;margin-bottom
 .item .note{font-family:var(--mono);font-size:11.5px;color:var(--dim);margin-top:14px}
 .badge{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;border:1px solid var(--line2);padding:3px 8px;border-radius:2px;color:var(--mut);margin-right:8px}
 .badge.live{border-color:var(--green);color:var(--green)}
-/* the weekly chart (written by scripts/site_chart.py in ink-on-paper colours): recoloured here */
-.chart-d,.chart-m{margin-top:22px}
+/* the weekly chart (inline SVG written by scripts/site_chart.py in the Deribit repo) */
+.chart-d,.chart-m{margin-top:14px}
 .chart-d{display:block} .chart-m{display:none}
 @media(max-width:600px){.chart-d{display:none} .chart-m{display:block} .item{padding:22px 18px}}
-.chart-d line,.chart-m line{stroke:rgba(236,232,223,.08)!important}
-.chart-d text,.chart-m text{fill:var(--mut)!important}
-.chart-d path[stroke="#111110"],.chart-m path[stroke="#111110"]{stroke:var(--amber)!important}
-.chart-d path[stroke="#6c6b64"],.chart-m path[stroke="#6c6b64"]{stroke:#6fb3c8!important}
-.chart-d circle,.chart-m circle{fill:var(--amber)!important}
-.chart-d text[style*="font-weight:500"],.chart-m text[style*="font-weight:500"]{fill:var(--amber)!important}
-.chartleg{display:flex;flex-wrap:wrap;gap:22px;font-family:var(--mono);font-size:11.5px;color:var(--mut);margin-top:10px}
-.chartleg .sw{display:inline-block;width:18px;border-top:2.2px solid var(--amber);vertical-align:middle;margin-right:8px}
-.chartleg .sw.dash{border-top:1.5px dashed #6fb3c8}
+.chartleg{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;font-family:var(--mono);font-size:11.5px;color:var(--mut);margin-top:22px;padding:10px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.chartleg b{color:var(--fg);font-weight:600;margin-left:6px}
+.chartleg .sw{display:inline-block;width:18px;border-top:2.4px solid;vertical-align:middle;margin-right:8px}
+.chartleg .sw.dash{border-top-style:dashed;border-top-width:1.6px}
+.chartleg .chartnote{margin-left:auto;color:var(--dim);font-size:10.5px}
+@media(max-width:600px){.chartleg{gap:6px 14px;font-size:10.5px}.chartleg .chartnote{margin-left:0;width:100%}}
 
 .caps{display:grid;gap:16px}
 @media(min-width:760px){.caps{grid-template-columns:repeat(3,1fr)}}
