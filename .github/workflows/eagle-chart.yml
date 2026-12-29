@@ -1,0 +1,38 @@
+name: Eagle Eye card (hourly)
+
+# Redraws the Eagle Eye chart and figures in index.html every hour from the
+# Eagle Eye API, with a read-only site token (secret EAGLE_API_TOKEN: GET on the
+# book summary and candles only). Commits only when the page changed. If the API
+# is unreachable the run fails and the site keeps its last snapshot.
+on:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: eagle-chart
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Redraw the card
+        env:
+          EAGLE_API_TOKEN: ${{ secrets.EAGLE_API_TOKEN }}
+        run: python .github/scripts/site_chart.py .
+      - name: Commit if changed
+        run: |
+          if git diff --quiet; then echo "no change"; exit 0; fi
+          git config user.name YMX07
+          git config user.email 82724028+YMX07@users.noreply.github.com
+          git commit -am "data: Eagle Eye card, hourly refresh"
+          git push
