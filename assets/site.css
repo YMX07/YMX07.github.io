@@ -146,6 +146,9 @@ section.std .lede{color:var(--mut);max-width:62ch;margin-top:-14px;margin-bottom
 .chartleg .chartnote{margin-left:auto;color:var(--dim);font-size:10.5px}
 @media(max-width:600px){.chartleg{gap:6px 14px;font-size:10.5px}.chartleg .chartnote{margin-left:0;width:100%}}
 
+.item .data+.chartleg{margin-top:20px}
+.chart-m+.data{margin-top:18px}
+
 .caps{display:grid;gap:16px}
 @media(min-width:760px){.caps{grid-template-columns:repeat(3,1fr)}}
 .cap{border:1px solid var(--line);border-radius:6px;padding:24px;background:var(--bg2)}
