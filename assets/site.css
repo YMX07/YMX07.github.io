@@ -148,6 +148,10 @@ section.std .lede{color:var(--mut);max-width:62ch;margin-top:-14px;margin-bottom
 
 .item .data+.chartleg{margin-top:20px}
 .chart-m+.data{margin-top:18px}
+.item .data.acct{margin-top:22px;padding-top:14px;border-top:1px solid var(--line)}
+.item .data.acct .k{color:var(--amber);letter-spacing:.04em;width:100%}
+@media(min-width:760px){.item .data.acct .k{width:auto}}
+.item .data.books{margin-top:10px}
 
 .caps{display:grid;gap:16px}
 @media(min-width:760px){.caps{grid-template-columns:repeat(3,1fr)}}

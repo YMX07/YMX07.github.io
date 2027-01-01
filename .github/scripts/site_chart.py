@@ -1,6 +1,9 @@
 """Update the Eagle Eye card on the General's site (ymx07.github.io).
 
 Rewrites, in the site's index.html:
+  - the stats block between <!-- eagle-stats:start --> and <!-- eagle-stats:end -->:
+    the Deribit testnet account's metrics (same figures as the dashboard's Live tab,
+    /api/live/performance) and the two books' returns on their $300k engaged each,
   - the chart block between <!-- eagle-chart:start --> and <!-- eagle-chart:end -->
     (inline SVG in the site's own style: Inter / IBM Plex Mono, ink on paper),
   - the three figures of the card: return on engaged capital, 50/50 buy-and-hold,
@@ -53,6 +56,50 @@ def pct(x):
     return ("+" if x >= 0 else "\u2212") + f"{abs(x):.1f}%"
 
 
+BOOKS = (("BTC", "the accountant"), ("ETH", "the tracker"))
+PER_BOOK = ENGAGED / 2
+
+
+def ceil2(x):
+    return math.ceil(x * 100 - 1e-9) / 100
+
+
+def floor2(x):
+    return math.floor(x * 100 + 1e-9) / 100
+
+
+def stats_block(fwd):
+    """Account metrics (Live tab: Deribit's own equity record) + one line per book.
+    Rounded toward the less flattering side. None if the account route can't be read:
+    the caller then keeps the last published block."""
+    try:
+        perf = get("/api/live/performance")
+    except Exception:
+        return None
+    m, h = perf.get("metrics") or {}, perf.get("hodl") or {}
+    if not perf.get("available") or "return_pct" not in m or "return_pct" not in h:
+        return None
+    since = dt.datetime.fromisoformat(perf["first_signal"].replace("Z", "+00:00"))
+    alpha = floor1(m["return_pct"] - h["return_pct"])
+    acct = ('<div class="data acct">'
+            f'<span class="k">Deribit testnet account</span>'
+            f'<span>return&nbsp; <b>{pct(floor1(m["return_pct"]))}</b></span>'
+            f'<span>vs hold 50/50&nbsp; <b>{"+" if alpha >= 0 else chr(8722)}{abs(alpha):.1f} pts</b></span>'
+            f'<span>Sharpe&nbsp; <b>{floor2(m["sharpe"]):.2f}</b></span>'
+            f'<span>vol&nbsp; <b>{ceil1(m["vol_pct"]):.1f}%</b></span>'
+            f'<span>max DD&nbsp; <b>{chr(8722)}{ceil1(m["max_dd_pct"]):.1f}%</b></span>'
+            f'<span>since&nbsp; <b>{since.day} {since:%b %Y}</b></span></div>')
+    books = []
+    for a, nick in BOOKS:
+        b = (fwd.get("by_asset") or {}).get(a)
+        if not b:
+            continue
+        r = floor1((b["net_usd"] + (b.get("unrealized_usd") or 0.0)) / PER_BOOK * 100)
+        books.append(f'<span>{a}, &ldquo;{nick}&rdquo;&nbsp; <b>{pct(r)}</b> on deployed capital</span>')
+    line = f'<div class="data books">{"".join(books)}</div>' if books else ""
+    return "<!-- eagle-stats:start -->\n      " + acct + ("\n      " + line if line else "") + "\n      <!-- eagle-stats:end -->"
+
+
 def build():
     f = get("/api/strategies/portfolio-summary")["forward"]
     now = dt.datetime.now(UTC)
@@ -75,7 +122,7 @@ def build():
     mix = {d: (hold["BTC"][d] + hold["ETH"][d]) / 2 for d in days}
     btc = {d: hold["BTC"][d] for d in days}
     eth = {d: hold["ETH"][d] for d in days}
-    return sysd, mix, btc, eth, now, total
+    return sysd, mix, btc, eth, now, total, f
 
 
 SYS_C, MIX_C, BTC_C, ETH_C = "#3d8bfd", "#ece8df", "#f7931a", "#a5adff"
@@ -175,7 +222,7 @@ def svg(sysd, mix, btc, eth, W=760, H=330, L=46, R=86, T=12, PH=212, DH=64, step
 
 def main(site):
     sys.stdout.reconfigure(encoding="utf-8")
-    sysd, mix, btc, eth, now, total = build()
+    sysd, mix, btc, eth, now, total, fwd = build()
     eng, hld = floor1(total / ENGAGED * 100), ceil1(max(mix.items())[1])
     last = lambda s: max(s.items())[1]
     legend = ('<div class="chartleg">'
@@ -197,10 +244,15 @@ def main(site):
     s, k3 = re.subn(r"as of \d{1,2} [A-Z][a-z]{2} \d{4}", f"as of {now.day} {now:%b %Y}", s)
     assert (k1, k2, k3) == (1, 1, 1), (k1, k2, k3)
     assert "\u2014" not in block, "em-dash in chart block"
+    stats = stats_block(fwd)
+    if stats:
+        assert "\u2014" not in stats, "em-dash in stats block"
+        s, k4 = re.subn(r"<!-- eagle-stats:start -->.*?<!-- eagle-stats:end -->", lambda _: stats, s, flags=re.S)
+        assert k4 == 1, f"stats markers found {k4}x"
     p.write_text(s, encoding="utf-8")
     print(f"{now:%Y-%m-%d %H:%M} UTC | book {total:,.0f} -> {pct(eng)} engaged | 50/50 hold {pct(hld)} | "
           f"BTC {pct(ceil1(last(btc)))} ETH {pct(ceil1(last(eth)))} | {len(sysd)} system pts, {len(mix)} hold pts | "
-          f"index.html {n0} -> {len(s)} bytes")
+          f"stats {'updated' if stats else 'kept (account route unreadable)'} | index.html {n0} -> {len(s)} bytes")
 
 
 if __name__ == "__main__":
