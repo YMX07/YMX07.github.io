@@ -62,8 +62,8 @@
     <h3>Pricing an exotic</h3>
     <p class="hook">A call that dies if spot touches 130. Cheaper to buy, harder to hedge.</p>
     <div class="guide"><div class="g-step"></div><p class="g-text"></p><button class="g-btn" type="button"></button></div>
-    <script type="application/json" class="steps">[{"t": "Vanilla call: price over spot and time to expiry.", "b": "Add a knock-out at 130"}, {"t": "Up-and-out call: worth zero at the barrier.", "b": "Show the delta"}, {"t": "Near the barrier, close to expiry, delta flips deeply negative.", "b": "Hedge it near the barrier"}]</script>
-    <div class="ex-foot">Closed form · zero rates · vol 25%</div>
+    <script type="application/json" class="steps">[{"t": "Vanilla call under Black-Scholes, with a 4% rate and 1% carry: price over spot and time to expiry.", "b": "Add a knock-out at 130"}, {"t": "Up-and-out call in closed form (Reiner-Rubinstein): worth zero at the barrier.", "b": "Fix the barrier daily"}, {"t": "Real barriers are checked once a day, not continuously. The Broadie-Glasserman-Kou shift moves the barrier up, and the price with it.", "b": "Price the smile"}, {"t": "Flat vol misprices it. Vanna-volga hedges vega, vanna and volga with three liquid options and charges their smile cost, weighted by survival.", "b": "Show the delta"}, {"t": "Near the barrier, close to expiry, delta flips deeply negative.", "b": "Hedge it near the barrier"}]</script>
+    <div class="ex-foot">Reiner-Rubinstein · BGK daily fixings · vanna-volga smile · checked by Monte Carlo</div>
   </div>
 </section>
 <div class="group" id="g1"><div class="shead"><span class="eyebrow">02 · Engineering</span><h2>Built to stay safe</h2></div></div>

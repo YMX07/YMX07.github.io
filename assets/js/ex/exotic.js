@@ -1,15 +1,18 @@
-// Pricing an exotic. Vanilla call vs up-and-out call (closed form, zero rates), then its delta surface.
+// Pricing an exotic, the way a desk does it: Black-Scholes with rates and carry, the
+// Reiner-Rubinstein up-and-out call, the Broadie-Glasserman-Kou shift for daily fixings,
+// a survival-weighted vanna-volga smile adjustment, then the delta surface and its hedge.
 import * as THREE from "three";
 import { loop, hud, small, ease, fmt } from "../lib.js";
+import { MKT, bs, upOut, bgk, noTouch, vannaVolga } from "./exotic_math.js";
 
-const SIG = 0.25, K = 100, H = 130;
-const erf = (x) => { const t = 1 / (1 + 0.3275911 * Math.abs(x)); const y = 1 - (((((1.061405429 * t - 1.453152027) * t) + 1.421413741) * t - 0.284496736) * t + 0.254829592) * t * Math.exp(-x * x); return x >= 0 ? y : -y; };
-const N = (x) => 0.5 * (1 + erf(x / Math.SQRT2));
-const call = (S, X, T) => { const v = SIG * Math.sqrt(T), d1 = (Math.log(S / X) + v * v / 2) / v; return S * N(d1) - X * N(d1 - v); };
-const dig = (S, X, T) => { const v = SIG * Math.sqrt(T); return N((Math.log(S / X) - v * v / 2) / v); };
-const capped = (S, T) => call(S, K, T) - call(S, H, T) - (H - K) * dig(S, H, T);
-// Zero-rate GBM: method of images gives V(S) = f(S) - (S/H) f(H^2/S) below the barrier, 0 at or above it.
-const upOut = (S, T) => (S >= H ? 0 : Math.max(0, capped(S, T) - (S / H) * capped(H * H / S, T)));
+const K = 100, H = 130, SIG = MKT.atm, HD = bgk(H, SIG);          // HD: daily-fixing barrier, continuous equivalent
+const daily = (S, T) => (S >= H ? 0 : upOut(S, K, HD, T, SIG));
+const smile = (S, T) => {
+  if (S >= H) return 0;
+  const vv = vannaVolga(S, T, (x, v) => upOut(x, K, HD, T, v), MKT, noTouch(S, HD, T, SIG));
+  const cap = vannaVolga(S, T, (x, v) => bs(x, K, T, v).price, MKT).price;   // smile vanilla bounds it
+  return Math.min(cap, Math.max(0, vv.price));
+};
 const delta = (fn, S, T) => (fn(S + 0.02, T) - fn(S - 0.02, T)) / 0.04;
 
 export function mount(stage, hudEl) {
@@ -26,12 +29,14 @@ export function mount(stage, hudEl) {
 
   const PV = 0.065, DV = 1.25;                     // height scales: price, delta
   const states = [
-    grid((s, t) => call(s, K, t) * PV),
-    grid((s, t) => upOut(s, t) * PV),
-    grid((s, t) => Math.max(-3, delta(upOut, s, t)) * DV),
+    grid((s, t) => bs(s, K, t, SIG).price * PV),
+    grid((s, t) => upOut(s, K, H, t, SIG) * PV),
+    grid((s, t) => daily(s, t) * PV),
+    grid((s, t) => smile(s, t) * PV),
+    grid((s, t) => Math.max(-3, delta(daily, s, t)) * DV),
   ];
   const colorOf = (st, v) => {
-    if (st < 2) { const k = Math.min(1, v / (45 * PV)); return [0.35 + 0.6 * k, 0.33 + 0.33 * k, 0.3 - 0.1 * k]; }
+    if (st < 4) { const k = Math.min(1, v / (45 * PV)); return [0.35 + 0.6 * k, 0.33 + 0.33 * k, 0.3 - 0.1 * k]; }
     const d = v / DV; return d >= 0 ? [0.35, 0.82 * Math.min(1, 0.4 + d), 0.9] : [0.95, 0.35 + 0.2 * (1 + d / 3), 0.32];
   };
 
@@ -70,12 +75,16 @@ export function mount(stage, hudEl) {
   const fit = () => { const rc = stage.getBoundingClientRect(); renderer.setSize(rc.width, rc.height, false); cam.aspect = rc.width / rc.height; cam.updateProjectionMatrix(); };
   fit(); const ro = new ResizeObserver(fit); ro.observe(stage);
 
-  const van = call(100, K, 1), bar = upOut(100, 1);
-  let worst = 0; for (let s = 60; s < H; s += 0.25) worst = Math.min(worst, delta(upOut, s, 0.05));
+  const van = bs(100, K, 1, SIG).price, cont = upOut(100, K, H, 1, SIG), dly = daily(100, 1);
+  const vv = vannaVolga(100, 1, (x, v) => upOut(x, K, HD, 1, v), MKT, noTouch(100, HD, 1, SIG));
+  let worst = 0; for (let s = 60; s < H; s += 0.25) worst = Math.min(worst, delta(daily, s, 0.05));
+  const pct = (a, b) => `${a >= b ? "+" : "−"}${fmt(Math.abs(a / b - 1) * 100, 1)}%`;
   const setHud = (st) => {
-    if (st === 0) hud(hudEl, [["product", "vanilla call"], ["strike · vol", "100 · 25%"], ["1y price, spot 100", fmt(van, 2)]]);
-    if (st === 1) hud(hudEl, [["product", "up-and-out call"], ["knock-out", String(H)], ["1y price, spot 100", fmt(bar, 2)], ["cheaper", `${fmt((1 - bar / van) * 100)}%`, "pos"]]);
-    if (st === 2) hud(hudEl, [["surface", "delta"], ["vanilla delta", "0 to 1"], ["barrier delta, 2.5 wk left", `down to ${fmt(worst, 1)}`, "neg"]]);
+    if (st === 0) hud(hudEl, [["vanilla call, 1y", fmt(van, 2)], ["strike · vol", "100 · 25%"], ["rate · carry", "4% · 1%"]]);
+    if (st === 1) hud(hudEl, [["up-and-out, 1y", fmt(cont, 2)], ["knock-out", String(H)], ["vs vanilla", `−${fmt((1 - cont / van) * 100)}%`, "pos"]]);
+    if (st === 2) hud(hudEl, [["daily fixings", fmt(dly, 2)], ["effective barrier", fmt(HD, 2)], ["vs continuous", pct(dly, cont), "pos"]]);
+    if (st === 3) hud(hudEl, [["smile price", fmt(vv.price, 2)], ["25Δ RR · BF", "−3% · +1%"], ["survival", `${fmt(noTouch(100, HD, 1, SIG) * 100)}%`], ["vs flat vol", pct(vv.price, dly), "pos"]]);
+    if (st === 4) hud(hudEl, [["surface", "delta"], ["vanilla delta", "0 to 1"], ["barrier delta, 2.5 wk left", `down to ${fmt(worst, 1)}`, "neg"]]);
   };
   setHud(0);
 
@@ -84,7 +93,7 @@ export function mount(stage, hudEl) {
     if (tw < 1) { tw = Math.min(1, tw + dt * 0.8); place(); }
     if (sweep >= 0) {
       sweep = Math.min(1, sweep + dt * 0.18);
-      const s = 70 + (H - 0.3 - 70) * ease(sweep), t = 0.05, d = Math.max(-3, delta(upOut, s, t));
+      const s = 70 + (H - 0.3 - 70) * ease(sweep), t = 0.05, d = Math.max(-3, delta(daily, s, t));
       dot.visible = true; dot.position.set(sx(s), d * DV, tz(t));
       hud(hudEl, [["spot", fmt(s, 1)], ["days left", "18"], ["delta", `${d >= 0 ? "+" : "−"}${fmt(Math.abs(d), 2)}`, d < -0.5 ? "neg" : d > 0 ? "pos" : ""], ["hedge, per option", `${d < 0 ? "buy" : "sell"} ${fmt(Math.abs(d), 2)}`]]);
     }
@@ -98,9 +107,8 @@ export function mount(stage, hudEl) {
   return {
     start: lp.start, stop: lp.stop,
     act(k) {
-      if (k === 0) { from = 0; to = 1; tw = 0; setHud(1); }
-      if (k === 1) { from = 1; to = 2; tw = 0; setHud(2); }
-      if (k === 2) { sweep = 0; }
+      if (k < 4) { from = k; to = k + 1; tw = 0; setHud(k + 1); }
+      if (k === 4) { sweep = 0; }
     },
     reset() { from = 0; to = 0; tw = 0; sweep = -1; dot.visible = false; setHud(0); },
     dispose() { lp.stop(); ro.disconnect(); renderer.dispose(); renderer.domElement.remove(); },
