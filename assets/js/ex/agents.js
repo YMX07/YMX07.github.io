@@ -95,7 +95,7 @@ export function mount(stage, hudEl) {
       gate.hidden = true;
       if (k === 0) { mode = "task"; t = 0; packet.material.color.setHex(0x5fd38d); }
       if (k === 1) { mode = "lesson"; t = 0; setHud([["lesson", "no deploy if not flat"], ["read by", "all 10 agents"]]); }
-      if (k === 2) { mode = "idle"; packet.visible = false; setHud([["commits since 3 Apr 2026", "374"], ["automated tests passing", "242"], ["notes in the shared memory", "44"]]); }
+      if (k === 2) { mode = "idle"; packet.visible = false; setHud([["tokens in 2026", "7 billion"], ["commits since 3 Apr 2026", "374"], ["automated tests passing", "242"], ["notes in the shared memory", "44"]]); }
     },
     reset() { mode = "idle"; t = 0; packet.visible = false; gate.hidden = true; lesson = false; setHud(); },
     dispose() { lp.stop(); ro.disconnect(); renderer.dispose(); renderer.domElement.remove(); labels.forEach((d) => d.remove()); gate.remove(); },

@@ -61,7 +61,7 @@ export function mount(stage, hudEl) {
       label(ctx, `${ln.x < 100 ? ln.x.toFixed(1) : fmt(ln.x)}×`, L + (i === 0 ? 4 : bw) + 10, y, { color: ln.col, size: 12, weight: 500 });
     });
     label(ctx, "throughput vs my first collector · log scale", L, h * 0.9, { color: C.mut, size: 10 });
-    hud(hudEl, [["C vs my first collector", "1,100×"], ["C vs tuned Python", "76×"], ["tuned Python vs first", `${(1100 / 76).toFixed(1)}×`]]);
+    hud(hudEl, [["first Python, per message", "3,654 µs"], ["tuned Python", "251 µs"], ["C, Clang -O3", "3.3 µs", "pos"], ["C vs first", "1,100×", "pos"]]);
   };
 
   const lp = loop(draw);
