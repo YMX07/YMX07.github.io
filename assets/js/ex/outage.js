@@ -4,7 +4,7 @@ import { canvas2d, loop, label, hud, C, rng } from "../lib.js";
 export function mount(stage, hudEl) {
   const { ctx, st, dispose } = canvas2d(stage);
   const N = 300, O0 = 120, O1 = 175;
-  // Invented price path: crosses the stop inside the outage, exits just past it on reconnect, then keeps falling.
+  // Synthetic price path: crosses the stop inside the outage, exits just past it on reconnect, then keeps falling.
   let px, ENTRY, STOP;
   for (let sd = 48213; ; sd++) {
     const r = rng(sd); px = [100];

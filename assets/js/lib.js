@@ -3,7 +3,7 @@
 export const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
 export const small = () => innerWidth < 760;
 
-// Seeded RNG (mulberry32) so every visitor sees the same invented world.
+// Seeded RNG (mulberry32) so every visitor sees the same synthetic world.
 export function rng(seed = 48213) {
   let a = seed >>> 0;
   const r = () => {

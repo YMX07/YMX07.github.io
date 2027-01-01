@@ -108,7 +108,7 @@ export function mount(stage, hudEl) {
       if (k === 0) { mode = "broken"; t = 0; }
       if (k === 1) { mode = "fixed"; t = 0; }
       if (k === 2) {
-        // 100 deploys at random times; an order fills during the restart window ~6% of the time (invented rate).
+        // 100 deploys at random times; an order fills during the restart window ~6% of the time (synthetic rate).
         const r = rng(7); mode = "many"; many = { p: 0, a: Array.from({ length: 100 }, () => (r() < 0.06 ? 1 : 0)) };
       }
     },

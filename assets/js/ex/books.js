@@ -11,7 +11,7 @@ export function mount(stage, hudEl) {
   const cam = new THREE.PerspectiveCamera(38, 1, 0.1, 200);
   const r = rng(48213);
 
-  // Invented books: each venue has its own mid (a few bps apart) and its own depth profile.
+  // Synthetic books: each venue has its own mid (a few bps apart) and its own depth profile.
   const venues = Array.from({ length: V }, (_, v) => ({
     mid: (r.normal() * 0.22) * 1e-4, size: 0.4 + r() * 1.6, slope: 0.6 + r() * 0.9,
   }));
@@ -41,7 +41,7 @@ export function mount(stage, hudEl) {
   const arcs = new THREE.Group(); scene.add(arcs);
   const spreadHalf = 0.6e-4;
 
-  // Best bid / best ask across venues (invented mids a few bps apart).
+  // Best bid / best ask across venues (synthetic mids a few bps apart).
   const bidV = venues.reduce((i, v, k) => (v.mid > venues[i].mid ? k : i), 0);
   const askV = venues.reduce((i, v, k) => (v.mid < venues[i].mid ? k : i), 0);
   const spreadOne = venues.reduce((s, v) => s + 2 * spreadHalf * 1e4, 0) / V;            // typical single-venue spread, bps

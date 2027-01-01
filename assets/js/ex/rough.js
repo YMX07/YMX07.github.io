@@ -76,7 +76,7 @@ export function mount(stage, hudEl) {
       i ? ctx.lineTo(x, y) : ctx.moveTo(x, y);
     }
     ctx.stroke(); ctx.lineWidth = 1;
-    label(ctx, zoom > 0.5 ? "zoomed in 8×, rescaled" : "log-volatility, invented path", L, h * 0.9, { color: C.mut, size: 10 });
+    label(ctx, zoom > 0.5 ? "zoomed in 8×, rescaled" : "log-volatility, synthetic path", L, h * 0.9, { color: C.mut, size: 10 });
     label(ctx, `H = ${hs.toFixed(2)}`, R, T - 14, { color: C.fg, size: 12, align: "right", weight: 500 });
     hud(hudEl, [["Hurst exponent H", hs.toFixed(2)], ["plain Brownian motion", "0.50"], ["Bitcoin, my estimate", "0.12 to 0.13", "pos"]]);
   };
