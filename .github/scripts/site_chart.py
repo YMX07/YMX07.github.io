@@ -2,17 +2,15 @@
 
 Rewrites, in the site's index.html:
   - the stats block between <!-- eagle-stats:start --> and <!-- eagle-stats:end -->:
-    the Deribit testnet account's metrics (same figures as the dashboard's Live tab,
-    /api/live/performance) and the two books' returns on their $300k engaged each,
+    vs hold 50/50, Sharpe, vol, max DD (the Live tab's figures),
   - the chart block between <!-- eagle-chart:start --> and <!-- eagle-chart:end -->
     (inline SVG in the site's own style: Inter / IBM Plex Mono, ink on paper),
-  - the three figures of the card: return on engaged capital, 50/50 buy-and-hold,
-    and the "as of" date.
+  - the card's figures: account return, 50/50 buy-and-hold, since, and the "as of" date.
 
-Same bases as the LinkedIn MtM: book = forward P&L (closed + open) on the $600k
-engaged; buy and hold 50/50 BTC/ETH from the 6 Sep 2026 daily open of the perps
-(BTC 79,811.5 / ETH 2,497.9). Figures rounded to 1 decimal toward the less
-flattering side. Never commits or pushes: that stays a human decision.
+One source for the whole card (2027-01-01, the General): the Deribit testnet
+account, exactly as the dashboard's Live tab shows it (/api/live/performance):
+account equity vs the same starting capital held 50/50, in BTC, in ETH, from the
+account's first signal. Figures rounded toward the less flattering side. Never commits or pushes: that stays a human decision.
 
 Usage:  python scripts/site_chart.py "C:/Users/Youssef/Desktop/MONEY/Swiss Knife/YMX07.github.io"
 Auth:   $EAGLE_API_TOKEN (the site repo's hourly Action, read-only site token) or
@@ -29,9 +27,6 @@ import sys
 from pathlib import Path
 
 API = "https://deribit.fly.dev"
-ENGAGED = 600_000.0
-START = dt.date(2026, 9, 6)
-BASE = {"BTC": 79811.5, "ETH": 2497.9}
 UTC = dt.timezone.utc
 
 
@@ -56,10 +51,6 @@ def pct(x):
     return ("+" if x >= 0 else "\u2212") + f"{abs(x):.1f}%"
 
 
-BOOKS = (("BTC", "the accountant"), ("ETH", "the tracker"))
-PER_BOOK = ENGAGED / 2
-
-
 def ceil2(x):
     return math.ceil(x * 100 - 1e-9) / 100
 
@@ -68,61 +59,32 @@ def floor2(x):
     return math.floor(x * 100 + 1e-9) / 100
 
 
-def stats_block(fwd):
-    """Account metrics (Live tab: Deribit's own equity record) + one line per book.
-    Rounded toward the less flattering side. None if the account route can't be read:
-    the caller then keeps the last published block."""
-    try:
-        perf = get("/api/live/performance")
-    except Exception:
-        return None
-    m, h = perf.get("metrics") or {}, perf.get("hodl") or {}
-    if not perf.get("available") or "return_pct" not in m or "return_pct" not in h:
-        return None
-    since = dt.datetime.fromisoformat(perf["first_signal"].replace("Z", "+00:00"))
-    alpha = floor1(m["return_pct"] - h["return_pct"])
-    acct = ('<div class="data acct">'
-            f'<span class="k">Deribit testnet account</span>'
-            f'<span>return&nbsp; <b>{pct(floor1(m["return_pct"]))}</b></span>'
-            f'<span>vs hold 50/50&nbsp; <b>{"+" if alpha >= 0 else chr(8722)}{abs(alpha):.1f} pts</b></span>'
-            f'<span>Sharpe&nbsp; <b>{floor2(m["sharpe"]):.2f}</b></span>'
-            f'<span>vol&nbsp; <b>{ceil1(m["vol_pct"]):.1f}%</b></span>'
-            f'<span>max DD&nbsp; <b>{chr(8722)}{ceil1(m["max_dd_pct"]):.1f}%</b></span>'
-            f'<span>since&nbsp; <b>{since.day} {since:%b %Y}</b></span></div>')
-    books = []
-    for a, nick in BOOKS:
-        b = (fwd.get("by_asset") or {}).get(a)
-        if not b:
-            continue
-        r = floor1((b["net_usd"] + (b.get("unrealized_usd") or 0.0)) / PER_BOOK * 100)
-        books.append(f'<span>{a}, &ldquo;{nick}&rdquo;&nbsp; <b>{pct(r)}</b> on deployed capital</span>')
-    line = f'<div class="data books">{"".join(books)}</div>' if books else ""
-    return "<!-- eagle-stats:start -->\n      " + acct + ("\n      " + line if line else "") + "\n      <!-- eagle-stats:end -->"
+def _daily(curve, base):
+    """Per UTC day: the last sample's return (%) and the day's deepest drawdown (%)
+    measured over EVERY sample, so the chart's trough equals the account's max DD."""
+    last, dd, peak = {}, {}, -1e18
+    for p in curve:
+        d = dt.date.fromisoformat(p["t"][:10])
+        v = p["usd"]
+        peak = max(peak, v)
+        last[d] = (v / base - 1) * 100
+        dd[d] = min(dd.get(d, 0.0), (v / peak - 1) * 100)
+    return last, dd
 
 
 def build():
-    f = get("/api/strategies/portfolio-summary")["forward"]
-    now = dt.datetime.now(UTC)
-    total = f["net_usd"] + (f.get("unrealized_usd") or 0.0)
-    sysd = {START: 0.0}
-    for p in f["curve"]:
-        d = dt.date.fromisoformat(p["t"][:10])
-        if START <= d < now.date():
-            sysd[d] = p["cum_usd"] / ENGAGED * 100
-    sysd[now.date()] = total / ENGAGED * 100
-
-    hold = {}
-    for a in ("BTC", "ETH"):
-        rows = get(f"/api/options/ohlcv?instrument={a}-PERPETUAL&resolution=1D&count=400")
-        by = {dt.datetime.fromtimestamp(r["time"], UTC).date(): r for r in rows}
-        assert abs(by[START]["open"] - BASE[a]) < 1e-6, (a, by[START]["open"])
-        hold[a] = {d: (r["close"] / BASE[a] - 1) * 100 for d, r in by.items() if d >= START}
-        hold[a][START - dt.timedelta(days=1)] = 0.0   # anchor: the 6 Sep open
-    days = sorted(set(hold["BTC"]) & set(hold["ETH"]))
-    mix = {d: (hold["BTC"][d] + hold["ETH"][d]) / 2 for d in days}
-    btc = {d: hold["BTC"][d] for d in days}
-    eth = {d: hold["ETH"][d] for d in days}
-    return sysd, mix, btc, eth, now, total, f
+    """Everything from ONE record: the Deribit testnet account (dashboard Live tab,
+    /api/live/performance), account equity vs the 50/50, BTC and ETH holds of the same
+    starting capital, all from the account's first signal."""
+    perf = get("/api/live/performance")
+    assert perf.get("available"), "account performance unavailable"
+    base = perf["strategy_curve"][0]["usd"]
+    sysd, ddsys = _daily(perf["strategy_curve"], base)
+    mix, ddmix = _daily(perf["hodl_curve"], base)
+    btc, _ = _daily(perf["hodl_btc_curve"], base)
+    eth, _ = _daily(perf["hodl_eth_curve"], base)
+    since = dt.datetime.fromisoformat(perf["first_signal"].replace("Z", "+00:00"))
+    return sysd, mix, btc, eth, ddsys, ddmix, perf, since, dt.datetime.now(UTC)
 
 
 SYS_C, MIX_C, BTC_C, ETH_C = "#3d8bfd", "#ece8df", "#f7931a", "#a5adff"
@@ -153,8 +115,8 @@ def _spread(ys, gap, lo, hi):
     return out
 
 
-def svg(sysd, mix, btc, eth, W=760, H=330, L=46, R=86, T=12, PH=212, DH=64, step=10, cls="chart-d", fs=11):
-    """Main panel (returns, rebased 0% on 6 Sep) + drawdown strip. No metric numbers."""
+def svg(sysd, mix, btc, eth, ddsys=None, ddmix=None, W=760, H=330, L=46, R=86, T=12, PH=212, DH=64, step=10, cls="chart-d", fs=11):
+    """Main panel (returns, rebased 0% at the first signal) + drawdown strip. No metric numbers."""
     series = [sysd, mix, btc, eth]
     x0 = min(min(s) for s in series)
     x1 = max(max(s) for s in series)
@@ -200,7 +162,7 @@ def svg(sysd, mix, btc, eth, W=760, H=330, L=46, R=86, T=12, PH=212, DH=64, step
         g.append(f'<text x="{W - R + 6 + pw / 2:.1f}" y="{y + fs * 0.36:.1f}" text-anchor="middle" '
                  f'style="{mono};font-weight:600;fill:{txt}">{pct(rnd(vl))}</text>')
     # drawdown strip
-    dsys, dmix = _dd(sysd), _dd(mix)
+    dsys, dmix = ddsys or _dd(sysd), ddmix or _dd(mix)
     dlo = min(min(dsys.values()), min(dmix.values()))
     top = T + PH + 30
     YD = lambda v: top + 14 + (v / dlo if dlo else 0) * (DH - 14)
@@ -215,44 +177,50 @@ def svg(sysd, mix, btc, eth, W=760, H=330, L=46, R=86, T=12, PH=212, DH=64, step
     g.append(f'<path d="M{X(dd_[0]):.1f},{YD(0):.1f} L{pts(dsys, YD)} L{X(dd_[-1]):.1f},{YD(0):.1f} Z" fill="url(#{cls}-ddfill)"/>')
     g.append(f'<path d="M{pts(dsys, YD)}" fill="none" stroke="{RED}" stroke-width="1.6"/>')
     Ht = top + DH + 6
-    return (f'<svg viewBox="0 0 {W} {Ht}" width="100%" role="img" aria-label="Eagle Eye return on engaged capital '
-            f'versus buy and hold (50/50, BTC, ETH) since 6 Sep 2026, with drawdowns" class="{cls}">'
+    return (f'<svg viewBox="0 0 {W} {Ht}" width="100%" role="img" aria-label="Eagle Eye testnet account return '
+            f'versus buy and hold (50/50, BTC, ETH) from the first signal, with drawdowns" class="{cls}">'
             + "".join(g) + "</svg>")
 
 
 def main(site):
     sys.stdout.reconfigure(encoding="utf-8")
-    sysd, mix, btc, eth, now, total, fwd = build()
-    eng, hld = floor1(total / ENGAGED * 100), ceil1(max(mix.items())[1])
-    last = lambda s: max(s.items())[1]
+    sysd, mix, btc, eth, ddsys, ddmix, perf, since, now = build()
+    m, h = perf["metrics"], perf["hodl"]
+    ret, hld = floor1(m["return_pct"]), ceil1(h["return_pct"])
+    alpha = floor1(m["return_pct"] - h["return_pct"])
+    last = lambda s_: max(s_.items())[1]
+    sd = f"{since.day} {since:%b}"
     legend = ('<div class="chartleg">'
-              f'<span><i class="sw" style="border-color:{SYS_C}"></i>Eagle Eye <b style="color:{SYS_C}">{pct(eng)}</b></span>'
+              f'<span><i class="sw" style="border-color:{SYS_C}"></i>Eagle Eye <b style="color:{SYS_C}">{pct(ret)}</b></span>'
               f'<span><i class="sw dash" style="border-color:{MIX_C}"></i>Hold 50/50 <b>{pct(hld)}</b></span>'
               f'<span><i class="sw" style="border-color:{BTC_C}"></i>Hold BTC <b style="color:{BTC_C}">{pct(ceil1(last(btc)))}</b></span>'
               f'<span><i class="sw" style="border-color:{ETH_C}"></i>Hold ETH <b style="color:{ETH_C}">{pct(ceil1(last(eth)))}</b></span>'
-              '<span class="chartnote">return on engaged capital · rebased 0% on 6 Sep</span></div>')
-    block = ("<!-- eagle-chart:start -->\n      " + legend + "\n      " + svg(sysd, mix, btc, eth) + "\n      "
-             + svg(sysd, mix, btc, eth, W=340, R=62, L=40, PH=200, DH=56, step=20, cls="chart-m", fs=10)
+              f'<span class="chartnote">Deribit testnet account · rebased 0% on {sd}</span></div>')
+    block = ("<!-- eagle-chart:start -->\n      " + legend + "\n      " + svg(sysd, mix, btc, eth, ddsys, ddmix) + "\n      "
+             + svg(sysd, mix, btc, eth, ddsys, ddmix, W=340, R=62, L=40, PH=200, DH=56, step=20, cls="chart-m", fs=10)
              ) + "\n      <!-- eagle-chart:end -->"
+    stats = ("<!-- eagle-stats:start -->\n      " + '<div class="data acct">'
+             f'<span>vs hold 50/50&nbsp; <b>{"+" if alpha >= 0 else chr(8722)}{abs(alpha):.1f} pts</b></span>'
+             f'<span>Sharpe&nbsp; <b>{floor2(m["sharpe"]):.2f}</b></span>'
+             f'<span>vol&nbsp; <b>{ceil1(m["vol_pct"]):.1f}%</b></span>'
+             f'<span>max DD&nbsp; <b>{chr(8722)}{ceil1(m["max_dd_pct"]):.1f}%</b></span>'
+             "</div>\n      <!-- eagle-stats:end -->")
     p = Path(site) / "index.html"
     s = p.read_text(encoding="utf-8")
     n0 = len(s)
-    s, k = re.subn(r"<!-- eagle-chart:start -->.*?<!-- eagle-chart:end -->", lambda _: block, s, flags=re.S)
-    assert k == 1, f"chart markers found {k}x"
-    s, k1 = re.subn(r"(return on engaged capital&nbsp; <b>)[^<]*(</b>)", lambda m: m[1] + pct(eng) + m[2], s)
-    s, k2 = re.subn(r"(buy-and-hold 50/50 BTC/ETH&nbsp; <b>)[^<]*(</b>)", lambda m: m[1] + pct(hld) + m[2], s)
-    s, k3 = re.subn(r"as of \d{1,2} [A-Z][a-z]{2} \d{4}", f"as of {now.day} {now:%b %Y}", s)
-    assert (k1, k2, k3) == (1, 1, 1), (k1, k2, k3)
-    assert "\u2014" not in block, "em-dash in chart block"
-    stats = stats_block(fwd)
-    if stats:
-        assert "\u2014" not in stats, "em-dash in stats block"
-        s, k4 = re.subn(r"<!-- eagle-stats:start -->.*?<!-- eagle-stats:end -->", lambda _: stats, s, flags=re.S)
-        assert k4 == 1, f"stats markers found {k4}x"
+    for mark, body in (("chart", block), ("stats", stats)):
+        assert "\u2014" not in body, f"em-dash in {mark} block"
+        s, k = re.subn(rf"<!-- eagle-{mark}:start -->.*?<!-- eagle-{mark}:end -->", lambda _: body, s, flags=re.S)
+        assert k == 1, f"{mark} markers found {k}x"
+    s, k1 = re.subn(r"(account return&nbsp; <b>)[^<]*(</b>)", lambda m_: m_[1] + pct(ret) + m_[2], s)
+    s, k2 = re.subn(r"(buy-and-hold 50/50 BTC/ETH&nbsp; <b>)[^<]*(</b>)", lambda m_: m_[1] + pct(hld) + m_[2], s)
+    s, k3 = re.subn(r"(<span class=\"neg\">since&nbsp; <b>)[^<]*(</b>)", lambda m_: m_[1] + f"{since.day} {since:%b %Y}" + m_[2], s)
+    s, k4 = re.subn(r"as of \d{1,2} [A-Z][a-z]{2} \d{4}", f"as of {now.day} {now:%b %Y}", s)
+    assert (k1, k2, k3, k4) == (1, 1, 1, 1), (k1, k2, k3, k4)
     p.write_text(s, encoding="utf-8")
-    print(f"{now:%Y-%m-%d %H:%M} UTC | book {total:,.0f} -> {pct(eng)} engaged | 50/50 hold {pct(hld)} | "
-          f"BTC {pct(ceil1(last(btc)))} ETH {pct(ceil1(last(eth)))} | {len(sysd)} system pts, {len(mix)} hold pts | "
-          f"stats {'updated' if stats else 'kept (account route unreadable)'} | index.html {n0} -> {len(s)} bytes")
+    print(f"{now:%Y-%m-%d %H:%M} UTC | account {pct(ret)} | 50/50 hold {pct(hld)} | vs hold {alpha:+.1f} pts | "
+          f"Sharpe {m['sharpe']} vol {m['vol_pct']} maxDD {m['max_dd_pct']} | chart DD trough {min(ddsys.values()):.2f}% | "
+          f"{len(sysd)} days from {since:%Y-%m-%d} | index.html {n0} -> {len(s)} bytes")
 
 
 if __name__ == "__main__":
