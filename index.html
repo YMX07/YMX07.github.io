@@ -29,13 +29,14 @@
 <div class="rail" aria-label="Exhibits">
   <a href="#top">··</a>
   <a href="#ex-exotic">01</a>
-  <a href="#ex-deploy">02</a>
-  <a href="#ex-outage">03</a>
-  <a href="#ex-books">04</a>
-  <a href="#ex-race">05</a>
-  <a href="#ex-globe">06</a>
-  <a href="#ex-agents">07</a>
-  <a href="#ex-rough">08</a>
+  <a href="#ex-surface">02</a>
+  <a href="#ex-deploy">03</a>
+  <a href="#ex-outage">04</a>
+  <a href="#ex-books">05</a>
+  <a href="#ex-race">06</a>
+  <a href="#ex-globe">07</a>
+  <a href="#ex-agents">08</a>
+  <a href="#ex-rough">09</a>
 </div>
 
 <header id="top">
@@ -66,11 +67,22 @@
     <div class="ex-foot">Reiner-Rubinstein · BGK daily fixings · vanna-volga smile · checked by Monte Carlo</div>
   </div>
 </section>
+<section class="ex" id="ex-surface" data-mod="surface" data-end="Coloured by implied minus realized vol: green where options price more movement than Bitcoin delivered. The same surface updates every hour in my trading dashboard.">
+  <div class="ex-stage"><div class="ex-canvas"></div><div class="ex-hud"></div></div>
+  <div class="ex-panel">
+    <div class="ex-tag"><b>02</b> · Derivatives</div>
+    <h3>Two years of Bitcoin volatility</h3>
+    <p class="hook">Every Deribit option trade since November 2024, rebuilt into one surface an hour.</p>
+    <div class="guide"><div class="g-step"></div><p class="g-text"></p><button class="g-btn" type="button"></button></div>
+    <script type="application/json" class="steps">[{"t": "Bitcoin's implied-volatility surface on 31 Dec 2026, rebuilt from every Deribit option trade: one smile fit per expiry, every hour since November 2024.", "b": "Play two years"}, {"t": "One surface a week, November 2024 to December 2026. The put wing on the left sits higher in 83% of weeks: the market keeps paying up for crash insurance.", "b": "The calmest week"}, {"t": "6 August 2026: 30-day vol near 33. A low, flat, cheap surface.", "b": "The crash"}, {"t": "5 December 2026: BTC at 44,800 and one-week vol near 120. The term structure inverts: the shortest options cost the most.", "b": "Implied against realized"}]</script>
+    <div class="ex-foot">Quadratic smile per expiry · total-variance interpolation · 20Δ puts to 20Δ calls, 3 to 90 days · real data</div>
+  </div>
+</section>
 <div class="group" id="g1"><div class="shead"><span class="eyebrow">02 · Engineering</span><h2>Built to stay safe</h2></div></div>
 <section class="ex" id="ex-deploy" data-mod="deploy" data-end="Orphaned positions with the guards: 0 in 100.">
   <div class="ex-stage"><div class="ex-canvas"></div><div class="ex-hud"></div></div>
   <div class="ex-panel">
-    <div class="ex-tag"><b>02</b> · Engineering</div>
+    <div class="ex-tag"><b>03</b> · Engineering</div>
     <h3>Deploys that never lose a position</h3>
     <p class="hook">Every new version reconciles with the exchange before it trades.</p>
     <div class="guide"><div class="g-step"></div><p class="g-text"></p><button class="g-btn" type="button"></button></div>
@@ -81,7 +93,7 @@
 <section class="ex" id="ex-outage" data-mod="outage" data-end="Testnet ~15 outages a month, mainnet 11 in 90 days. Every exit retried until flat.">
   <div class="ex-stage"><div class="ex-canvas"></div><div class="ex-hud"></div></div>
   <div class="ex-panel">
-    <div class="ex-tag"><b>03</b> · Engineering</div>
+    <div class="ex-tag"><b>04</b> · Engineering</div>
     <h3>Built for exchange outages</h3>
     <p class="hook">A stop is an order. When the exchange goes dark, the book still has to get out.</p>
     <div class="guide"><div class="g-step"></div><p class="g-text"></p><button class="g-btn" type="button"></button></div>
@@ -93,7 +105,7 @@
 <section class="ex" id="ex-books" data-mod="books" data-end="The merged book fills the same order with a fraction of the impact.">
   <div class="ex-stage"><div class="ex-canvas"></div><div class="ex-hud"></div></div>
   <div class="ex-panel">
-    <div class="ex-tag"><b>04</b> · Markets</div>
+    <div class="ex-tag"><b>05</b> · Markets</div>
     <h3>Fifteen order books, one view</h3>
     <p class="hook">Fifteen venues merged into one live book.</p>
     <div class="guide"><div class="g-step"></div><p class="g-text"></p><button class="g-btn" type="button"></button></div>
@@ -104,7 +116,7 @@
 <section class="ex" id="ex-race" data-mod="race" data-end="1,100× faster on 16,628 real messages. Speed is a stack: where you sit, how you store data, then the language.">
   <div class="ex-stage"><div class="ex-canvas"></div><div class="ex-hud"></div></div>
   <div class="ex-panel">
-    <div class="ex-tag"><b>05</b> · Markets</div>
+    <div class="ex-tag"><b>06</b> · Markets</div>
     <h3>Python against C</h3>
     <p class="hook">Same feed, three collectors. Backlog = lag.</p>
     <div class="guide"><div class="g-step"></div><p class="g-text"></p><button class="g-btn" type="button"></button></div>
@@ -115,7 +127,7 @@
 <section class="ex" id="ex-globe" data-mod="globe" data-end="Tokyo wins. Same answer as my study.">
   <div class="ex-stage"><div class="ex-canvas"></div><div class="ex-hud"></div></div>
   <div class="ex-panel">
-    <div class="ex-tag"><b>06</b> · Markets</div>
+    <div class="ex-tag"><b>07</b> · Markets</div>
     <h3>Where to put the server</h3>
     <p class="hook">Minimise round trips to fifteen venues.</p>
     <div class="guide"><div class="g-step"></div><p class="g-text"></p><button class="g-btn" type="button"></button></div>
@@ -127,7 +139,7 @@
 <section class="ex" id="ex-agents" data-mod="agents" data-end="7 billion tokens in 2026 · 374 commits since 3 Apr · 242 tests · 44 memory notes.">
   <div class="ex-stage"><div class="ex-canvas"></div><div class="ex-hud"></div></div>
   <div class="ex-panel">
-    <div class="ex-tag"><b>07</b> · Agents</div>
+    <div class="ex-tag"><b>08</b> · Agents</div>
     <h3>A desk that never sleeps</h3>
     <p class="hook">Ten AI agents, one shared memory.</p>
     <div class="guide"><div class="g-step"></div><p class="g-text"></p><button class="g-btn" type="button"></button></div>
@@ -138,7 +150,7 @@
 <section class="ex" id="ex-rough" data-mod="rough" data-end="H ≈ 0.12 to 0.13 on BTC. Code: github.com/YMX07/btc-rough-vol">
   <div class="ex-stage"><div class="ex-canvas"></div><div class="ex-hud"></div></div>
   <div class="ex-panel">
-    <div class="ex-tag"><b>08</b> · Open research</div>
+    <div class="ex-tag"><b>09</b> · Open research</div>
     <h3>Is Bitcoin's volatility rough?</h3>
     <p class="hook">Log-vol as fractional Brownian motion. Roughness = Hurst exponent H.</p>
     <div class="guide"><div class="g-step"></div><p class="g-text"></p><button class="g-btn" type="button"></button></div>
