@@ -67,15 +67,15 @@
     <div class="ex-foot">Reiner-Rubinstein · BGK daily fixings · vanna-volga smile · checked by Monte Carlo</div>
   </div>
 </section>
-<section class="ex" id="ex-surface" data-mod="surface" data-end="Coloured by implied minus realized vol: green where options price more movement than Bitcoin delivered. The same surface updates every hour in my trading dashboard.">
+<section class="ex" id="ex-surface" data-mod="surface" data-end="Coloured by implied minus realized vol: green where options price more movement than Bitcoin has delivered, red where less. The same surface updates every hour in my trading dashboard.">
   <div class="ex-stage"><div class="ex-canvas"></div><div class="ex-hud"></div></div>
   <div class="ex-panel">
     <div class="ex-tag"><b>02</b> · Derivatives</div>
     <h3>Two years of Bitcoin volatility</h3>
     <p class="hook">Every Deribit option trade since November 2024, rebuilt into one surface an hour.</p>
     <div class="guide"><div class="g-step"></div><p class="g-text"></p><button class="g-btn" type="button"></button></div>
-    <script type="application/json" class="steps">[{"t": "Bitcoin's implied-volatility surface on 31 Dec 2026, rebuilt from every Deribit option trade: one smile fit per expiry, every hour since November 2024.", "b": "Play two years"}, {"t": "One surface a week, November 2024 to December 2026. The put wing on the left sits higher in 83% of weeks: the market keeps paying up for crash insurance.", "b": "The calmest week"}, {"t": "6 August 2026: 30-day vol near 33. A low, flat, cheap surface.", "b": "The crash"}, {"t": "5 December 2026: BTC at 44,800 and one-week vol near 120. The term structure inverts: the shortest options cost the most.", "b": "Implied against realized"}]</script>
-    <div class="ex-foot">Quadratic smile per expiry · total-variance interpolation · 20Δ puts to 20Δ calls, 3 to 90 days · real data</div>
+    <script type="application/json" class="steps">[{"t": "Bitcoin's implied-volatility surface on 31 Dec 2026, from every Deribit option trade. Height and colour are implied vol, by expiry and by strike. Drag it to turn it.", "b": "Play two years"}, {"t": "November 2024 to December 2026, one surface every two days. Cyan: the at-the-money term structure. White: the 30-day smile, whose put side sits higher 85% of the time. Drag the timeline to stop on any day.", "b": "The calmest day"}, {"t": "19 September 2025: BTC near 117,000 and 30-day vol at 32, the lowest in two years. A low, flat, cheap surface.", "b": "The crash"}, {"t": "5 December 2026: BTC at 44,800 and one-week vol near 120. The short end shoots up: the shortest options cost the most.", "b": "Implied against realized"}]</script>
+    <div class="ex-foot">Quadratic smile per expiry, hourly · total-variance interpolation · 20Δ puts to 20Δ calls, 3 to 90 days · 334 real surfaces</div>
   </div>
 </section>
 <div class="group" id="g1"><div class="shead"><span class="eyebrow">02 · Engineering</span><h2>Built to stay safe</h2></div></div>
